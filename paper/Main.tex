@@ -1,0 +1,892 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\emergencystretch=2.2em
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Unconditional Real-Rootedness, Simplicity, Strict Interlacing, and Disproof of the Single-Repair Route for Ehrhart h*-Polynomials of (132,213)-Avoiding Permutahedra},
+  pdfauthor={Yoon-Jong Lee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Av}{\operatorname{Av}}
+\newcommand{\des}{\operatorname{des}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{Vol}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cstar}{c_*}
+\newcommand{\Pker}{\mathfrak{P}}
+\newcommand{\Rpoly}{\mathscr{R}}
+\newcommand{\Fpoly}{\mathcal{F}}
+\newcommand{\Efun}{\mathscr{E}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{Unconditional Real-Rootedness, Simplicity, Strict Interlacing,\\
+and Disproof of the Single-Repair Route for Ehrhart $h^*$-Polynomials\\
+of $(132,213)$-Avoiding Permutahedra}
+
+\author{
+  Yoon-Jong Lee\thanks{Email: \texttt{kpclee22@gmail.com}. Standalone Lean~4.36.0 + Mathlib4 formalization, proof-free specification \texttt{Permutahedra132213/\allowbreak Permutahedra132213Statement.lean}, \texttt{REVIEW\_GUIDE.md}, and pure-stdlib Python verification suite at \url{https://github.com/kpcpark/permutahedra-132213-real-rooted}. Zenodo archive: Concept DOI \href{https://doi.org/10.5281/zenodo.24960700}{\texttt{10.5281/zenodo.24960700}} (all versions); Version~1.0.0 DOI \href{https://doi.org/10.5281/zenodo.24960701}{\texttt{10.5281/zenodo.24960701}}.} \\
+  \small Independent Researcher
+}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Building directly on the Burnside generating series, refined Eulerian expansion, and adjacent-difference repair cone introduced by Pedro M.~M. de~Castro~\cite{deCastro2026} (\texttt{arXiv:2609.06096v2}), we resolve the sole open conjecture of that paper (Conjecture~26 in the rendered \texttt{v2} flat numbering) for all dimensions, sharpen real-rootedness to simplicity and strict interlacing for every $d \ge 4$, settle Question~3.13 of Davis and Sagan~\cite{DavisSagan2018} for $\Pi = \{132, 213\}$, and disprove the single-repair proof strategy proposed in~\cite[\S10]{deCastro2026}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Resolution of Conjecture~26, simplicity, strict interlacing, and unimodality (Theorem~\ref{thm:main1}):} For every $d \ge 3$, all real and complex zeros of the Ehrhart $h^*$-polynomial $H_d(t)$ of the $(132,213)$-avoiding permutahedron $P_d$ are real and strictly negative, closing the open gap $1001 \le d < 2^{62}$ and re-verifying $3 \le d \le 1000$ without external CSV data. Moreover, $H_3(t) = (t+1)^2$ is the unique $d \ge 3$ with a repeated zero: for every $d \ge 4$, $H_d(t)$ has exact degree $d - 1$, $d - 1$ simple strictly negative real zeros strictly interlacing $A_{d,d}(t) = t A_{d,1}(t)$, strictly positive weighted tails $S_{d,r}(1/4) > 0$ and $S_{d,r}(2-\sqrt{3}) > 0$ for all $1 \le r \le d - 2$, and strictly ultra-log-concave coefficients; hence $H_d(t)$ is unimodal for all $d \ge 1$.
+  \item \textbf{Exact disproof of the Section~10 single-repair route (Theorem~\ref{thm:main2}):} In the refined Eulerian expansion $H_d(t) = \sum_{j=0}^{d-1} a_{d,j} A_{d,j+1}(t)$, de~Castro observed that $a_{d,1}$ is the only negative coordinate for $7 \le d \le 1000$ and suggested proving $a_{d,j} \ge 0$ for all $2 \le j \le d - 1$ to certify real-rootedness via the single adjacent difference $E_{d,\cstar}^{(2)}$. We give the complete sign classification for $j = 1$ ($a_{d,1} < 0$ for all $d \ge 7$, $a_{7,1} = -1/15$), determine the \emph{exact} sign transition for $j = 3$ ($a_{d,3} > 0$ for $4 \le d \le 1214$, $a_{1215,3} < 0$, and $a_{d,3} < 0$ for all $d \ge 1215$), prove the general asymptotic $a_{d,j} = \frac{(-1)^j}{j!} d^j + O_j(d^{j-1}(\log d)^{\max(j,3)})$ for all $j \ge 1$, and deduce that every odd coordinate $a_{d,2k+1}$ becomes negative and no finite subset $\{E_{d,c}^{(r)} : 2 \le r \le R\}$ suffices for all $d$.
+  \item \textbf{Threshold collapse $2^{62} \to 230$ and $2^{12} \to 60$ (Theorem~\ref{thm:main3}):} Three ingredients compress the asymptotic thresholds by sixteen orders of magnitude: (a)~a pointwise convolution-dominance lemma for the reversed primitive kernel $\Pker_n(z)$ handling $x = p_{d,m-1}/p_{d,m} \le 3/2$ uniformly for $d \ge 165$; (b)~a Cauchy-free real-variable Chernoff and fixed-point majorization lowering Proposition~20 from $d \ge 2^{12} = 4096$ to $d \ge 60$ for both $c = 1/4$ and $c = \cstar$; and (c)~a tilted reversed-ODE analysis combining a discrete bathtub lower bound with a split characteristic-function peak upper bound (via classical Fourier inversion on $[-\pi,\pi]$ with cutoff $u_{\mathrm{split}} = \pi/4$) across eight adaptive rational intervals covering $[3/2, 31/2]$ (worst certified ratio $5124059729756160 / 5956086958630831 \approx 0.860306 < 1$), lowering Proposition~24 from $d \ge 2^{62}$ to $d \ge 230$. The remaining range $4 \le d \le 229$ is closed internally by a single kernel-checked bit-packed SWAR \texttt{rfl} computation.
+\end{enumerate}
+Mathematically, combining our proof with Theorem~1.1 of Ardila, Supina, and Vindas-Mel\'endez~\cite{ASVM2020} resolves Conjecture~26 unconditionally. Every algebraic, analytic, and finite-certificate step is machine-checked in \textbf{Lean~4.36.0 + Mathlib4} ($22$ strictly acyclic modules plus a thin barrel, zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, strictly standard axioms \texttt{[propext, Classical.choice, Quot.sound]}), with the all-$d$ geometric Ehrhart identification explicitly parameterized by \texttt{ASVMTheorem11Hypothesis} (and unconditionally verified on $13$ small $(d,m)$ pairs). All definitions and headline propositions are isolated in the proof-free $539$-line module \texttt{Permutahedra132213/\allowbreak Permutahedra132213Statement.lean} (mapped one-to-one to~\cite{deCastro2026} in \texttt{REVIEW\_GUIDE.md}), audited by a dual-tier fail-closed \texttt{scripts/check\_axioms.lean}, sequential \texttt{lake env leanchecker} replay, and a pure Python~3.10+ standard-library exact verification suite (\texttt{max\_abs\_error = 0}).
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords.} Ehrhart theory; $h^*$-polynomial; pattern-avoiding permutahedra; real-rooted polynomials; refined Eulerian polynomials; strict interlacing; ultra-log-concavity; repair cone; Lean~4.
+
+\smallskip
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 05A15, 52B20, 26C10; Secondary 05A05, 05A16, 52B12.
+
+% =====================================================================
+\section{Introduction, Conventions, and Main Results}\label{sec:intro}
+% =====================================================================
+
+Let $S_d$ be the symmetric group on $[d] = \{1, \dots, d\}$. A permutation $\pi = (\pi_1, \dots, \pi_d) \in S_d$ \emph{avoids} a pattern $\sigma \in S_m$ if no indices $1 \le i_1 < \dots < i_m \le d$ satisfy $\pi_{i_a} < \pi_{i_b} \iff \sigma_a < \sigma_b$; for instance, $2413$ contains $132$ via the subsequence $2,4,3$. Write $\Av_d(132,213)$ for the set of permutations in $S_d$ avoiding both $132$ and $213$. Davis and Sagan~\cite{DavisSagan2018} introduced the pattern-avoiding permutahedron
+\[
+  P_d \coloneqq P_d(132,213) = \conv\{(\pi_1, \dots, \pi_d) : \pi \in \Av_d(132,213)\} \subset \R^d,
+\]
+and asked~\cite[Question~3.13]{DavisSagan2018} for which pattern sets $\Pi$ the Ehrhart $h^*$-polynomial $H_d(t)$, defined by
+\begin{equation}\label{eq:ehrhart-series}
+  \sum_{m \ge 0} |m P_d \cap \Z^d|\, t^m = \frac{H_d(t)}{(1-t)^d},
+\end{equation}
+is unimodal. Unlike $P_d(132,312)$, which is a lattice zonotope whose $h^*$-polynomial is real-rooted by Beck, Jochemko, and McCullough~\cite{BJM2019}, $P_d(132,213)$ is not a zonotope already at $d = 3$ (where it is a non-parallelogram quadrilateral). Background on the cubical face lattice, poset permutahedra, discriminant Newton polytopes, and tournament score sequences appears in~\cite{GKZ1990,GKZ1994,Orevkov1999,Tamayo2017,BRS2025,Rehberg2025,FerroniHigashitani2024}.
+
+In a landmark study, de~Castro~\cite{deCastro2026} (\texttt{arXiv:2609.06096v2}) established an explicit affine lattice equivalence $P_d \cong_{\Z} 2 R_d$ to twice a translated chain-poset permutahedron, applied Burnside averaging together with the equivariant Ehrhart formula of Ardila, Supina, and Vindas-Mel\'endez~\cite[Theorem~1.1]{ASVM2020} to express $H_d(t)$ in the refined Eulerian basis $\{A_{d,1}(t), \dots, A_{d,d}(t)\}$~\cite{BrentiWelker2008,NPT2011}, discovered that $a_{7,1} = -1/15 < 0$ already obstructs positive expansion in $\{A_{d,i}\}$, and constructed the \emph{adjacent-difference repair cone} $\Gamma_{d,c}$ with uniformly optimal compatibility parameter $\cstar = 2 - \sqrt{3}$. This reduced real-rootedness of $H_d(t)$ to positivity of explicit weighted coordinate tails $S_{d,r}(\cstar)$. Using an exact CSV dataset of $500{,}500$ scaled coordinates for $d \le 1000$ and asymptotic Poisson--binomial smoothing for $d \ge 2^{62}$, de~Castro proved real-rootedness for $3 \le d \le 1000$ and $d \ge 2^{62}$, leaving $1001 \le d < 2^{62}$ open as Conjecture~26.
+
+\begin{remark}[Rendered \texttt{v2} flat numbering]\label{rem:v2-numbering}
+Version~1 of \texttt{arXiv:2609.06096} used section-scoped theorem numbering (with threshold $2^{72}$ and Conjecture~10.1). Version~2 (\texttt{arXiv:2609.06096v2}, posted October~29, 2026; manuscript dated October~28, 2026) switched to a \emph{single flat counter} $1, \dots, 26$ across theorems, propositions, lemmas, corollaries, and conjectures (Theorems~1--4, Lemmas~5--6, Theorems~7--8, Proposition~9, Corollary~10, Proposition~11, Lemmas~12--15, Corollary~16, Lemmas~17--19, Proposition~20 [$d \ge 2^{12}=4096$], Lemmas~21--23, Proposition~24 [$d \ge 2^{62}$], Theorem~25, and Conjecture~26), equations~(1)--(27), and Table~1 (which lists $H_3, \dots, H_6$; $H_1 = H_2 = 1$ appears in Theorem~3 and the caption of Table~1). Every reference to~\cite{deCastro2026} below uses this flat \texttt{v2} numbering.
+\end{remark}
+
+\subsection{Core Definitions}\label{subsec:defs}
+
+Following~\cite{deCastro2026}, for $d \ge 1$ define the \emph{connected polynomial} $K_d(y) \in \Q[y]$ (\cite[eq.~(15)]{deCastro2026}) by
+\begin{equation}\label{eq:Kpoly}
+  K_d(y) \coloneqq \frac{1}{d^2} \sum_{h \mid d} \varphi(h) \binom{(1+y)\,d/h - 1}{d/h - 1},
+\end{equation}
+where $\varphi$ is Euler's totient and $\binom{p}{k} = \frac{1}{k!}\prod_{j=0}^{k-1}(p-j)$ in $\Q[y]$. Set $K(u,y) = \sum_{d \ge 1} K_d(y) u^d$ and define the coefficient polynomials $\Fpoly_d(y) \in \Q[y]$ and rational numbers $C_{d,q}$ (\cite[eq.~(14)]{deCastro2026}) by
+\begin{equation}\label{eq:Fpoly}
+  \Fpoly_d(y) \coloneqq [u^d]\exp K(u,y) = \sum_{q=0}^{d-1} C_{d,q} y^q \qquad (\Fpoly_0 = 1).
+\end{equation}
+The \emph{refined Eulerian coordinates} $a_{d,j}$ ($0 \le j \le d-1$, \cite[eq.~(18)]{deCastro2026}) and scaled coordinates $\alpha_{d,j}$ (\cite[eq.~(26)]{deCastro2026}) are
+\begin{equation}\label{eq:acoeff}
+  a_{d,j} \coloneqq \sum_{q=0}^{j} (-1)^{j-q} \binom{d-1-q}{j-q} 2^q C_{d,q}, \qquad \alpha_{d,j} \coloneqq d!\, a_{d,j}.
+\end{equation}
+For $\pi \in S_d$, let $\des(\pi) = |\{k \in [d-1] : \pi_k > \pi_{k+1}\}|$. For $1 \le i \le d$, the \emph{refined Eulerian polynomial} (\cite[eq.~(8)]{deCastro2026}) is
+\[
+  A_{d,i}(t) \coloneqq \sum_{\substack{\pi \in S_d \\ \pi_1 = i}} t^{\des(\pi)},
+\]
+and we set (\cite[eq.~(21)]{deCastro2026})
+\begin{equation}\label{eq:Hpoly}
+  H_d(t) \coloneqq \sum_{j=0}^{d-1} a_{d,j} A_{d,j+1}(t).
+\end{equation}
+Let $\cstar \coloneqq 2 - \sqrt{3} \approx 0.267949$. For $d \ge 4$, $2 \le r \le d - 2$, and $c \in \R$, define the \emph{adjacent basis difference}, \emph{weighted coordinate tail} (\cite[eq.~(24)]{deCastro2026}), and \emph{truncated/full repair families} (\cite[eq.~(23)]{deCastro2026}) by
+\begin{align*}
+  E_{d,c}^{(r)}(t) &\coloneqq A_{d,r+1}(t) - c A_{d,r}(t), \qquad S_{d,r}(c) \coloneqq \sum_{j=r}^{d-2} c^{j-r} a_{d,j} \quad (1 \le r \le d-2), \\
+  \Gamma_{d,c}^{(R)} &\coloneqq \{A_{d,1}, \dots, A_{d,d}\} \cup \{E_{d,c}^{(r)} : 2 \le r \le \min(R, d-2)\}, \qquad \Gamma_{d,c} \coloneqq \Gamma_{d,c}^{(d-2)}.
+\end{align*}
+A family $\Gamma \subset \R[t]$ is \emph{compatible}~\cite{ChudnovskySeymour2007,SavageVisontai2015} if every finite nonnegative real linear combination $P \in \cone(\Gamma)$ is either zero or splits completely over $\R$. Two equal-degree polynomials $f, g \in \R[t]$ of degree $N$ with positive leading coefficients \emph{strictly interlace}, written $f \prec_{\mathrm{strict}} g$ (matching the orientation of~\cite[\S6]{deCastro2026}), if their roots $\theta_1 < \dots < \theta_N$ and $\tau_1 < \dots < \tau_N$ satisfy $\theta_1 < \tau_1 < \theta_2 < \tau_2 < \dots < \theta_N < \tau_N$ (rightmost root belonging to $g$). A polynomial $P(t) = \sum_{k=0}^N h_k t^k$ is \emph{strictly ultra-log-concave of order $N$} if $h_k > 0$ for all $0 \le k \le N$ and
+\[
+  \left(\frac{h_k}{\binom{N}{k}}\right)^2 > \frac{h_{k-1}}{\binom{N}{k-1}} \cdot \frac{h_{k+1}}{\binom{N}{k+1}} \qquad (1 \le k \le N-1).
+\]
+Finally, define the \emph{primitive reversed polynomial kernel} $\Pker_n(z) \in \Q[z]$ (\cite[eq.~(27)]{deCastro2026}) and its constant term $c_n$ for $n \ge 1$ by
+\begin{equation}\label{eq:Pker}
+  \Pker_n(z) \coloneqq \frac{1}{n^2 (n-1)!} \prod_{q=1}^{n-1} (2n - q + q z) = \sum_{m=0}^{n-1} p_{n,m} z^m, \qquad c_n \coloneqq \Pker_n(0) = \frac{1}{2n^2}\binom{2n}{n}.
+\end{equation}
+
+\subsection{Statement of Main Results}\label{subsec:statements}
+
+\begin{theorem}[Resolution of Conjecture~26, simplicity, interlacing, and Davis--Sagan Q3.13]\label{thm:main1}
+Let $H_d(t)$ be given by~\eqref{eq:Hpoly}.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+  \item For every $d \ge 3$, all real and complex zeros of $H_d(t)$ are real and strictly negative.
+  \item $H_3(t) = (t+1)^2$ is the unique $d \ge 3$ with a repeated zero. For every $d \ge 4$, $\deg H_d = d - 1$, $H_d(t)$ has $d - 1$ simple strictly negative real zeros, and $H_d \prec_{\mathrm{strict}} A_{d,d}$ (with rightmost root $0$ belonging to $A_{d,d}(t) = t A_{d,1}(t)$).
+  \item For every $d \ge 4$ and $1 \le r \le d - 2$, both $S_{d,r}(1/4) > 0$ and $S_{d,r}(\cstar) > 0$.
+  \item For every $d \ge 4$, $H_d(t)$ is strictly ultra-log-concave of order $d - 1$ and strictly log-concave; for every $d \ge 1$, $H_d(t)$ is unimodal (settling~\cite[Question~3.13]{DavisSagan2018} for $\Pi = \{132, 213\}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Disproof of the Section~10 single-repair route]\label{thm:main2}
+For the refined Eulerian coordinates $a_{d,j}$ in~\eqref{eq:acoeff}:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+  \item $a_{d,1} = 0$ for $d \in \{2,3,5\}$, $a_{d,1} > 0$ for $d \in \{4,6\}$, and $a_{d,1} < 0$ for all $d \ge 7$ (with $a_{7,1} = -1/15$, $\alpha_{7,1} = -336$).
+  \item Exact $j = 3$ sign transition: $a_{d,3} > 0$ for all $4 \le d \le 1214$, $a_{1215,3} < 0$, and $a_{d,3} < 0$ for all $d \ge 1215$.
+  \item For every $c \ge 0$, $H_{1215}(t) \notin \cone(\Gamma_{1215,c}^{(3)})$ (and in particular $H_{1215} \notin \cone(\Gamma_{1215,c}^{(2)})$, refuting the single-repair proposal of~\cite[\S10]{deCastro2026}).
+  \item For every fixed $j \ge 1$, there exist $C > 0$ and $D \ge 2$ such that for all $d \ge D$,
+  \[
+    \left| a_{d,j} - \frac{(-1)^j}{j!}\, d^j \right| \le C\, d^{j-1} (\log d)^{\max(j,3)}.
+  \]
+  \item Consequently, for every $k \ge 0$ there exists $D_k$ such that $a_{d,2k+1} < 0$ for all $d \ge D_k$, and for every $R \ge 0$ there exists $d \ge R + 3$ (explicitly $d = \max(D_R, 2R+3)$, independent of $c$; proved in \texttt{PermutahedraSingleRepairBase.lean} and also packaged in $\forall R\, c, \exists d$ form in \texttt{MainTheorem2Statement}) such that $H_d \notin \cone(\Gamma_{d,c}^{(R)})$ for all $c \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Three structural thresholds collapsing $2^{62} \to 230$ and $2^{12} \to 60$]\label{thm:main3}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+  \item \emph{Pointwise convolution dominance:} For all $n, s \ge 1$ and $m \ge 0$,
+  \[
+    [z^m]\bigl(\Pker_n(z)\Pker_s(z)\bigr) \le \frac{c_n c_s}{c_{n+s}}\, [z^m]\Pker_{n+s}(z).
+  \]
+  \item \emph{Cauchy-free lower tail (upgrading~\cite[Proposition~20]{deCastro2026}):} For all $d \ge 60$ and $1 \le r \le \lfloor d/4 \rfloor$, both $S_{d,r}(1/4) > 0$ and $S_{d,r}(\cstar) > 0$.
+  \item \emph{Upper reversed coordinates (upgrading~\cite[Proposition~24]{deCastro2026}):} For all $d \ge 230$ and $\lfloor d/4 \rfloor < j \le d - 2$, $a_{d,j} > 0$; also $a_{d,d-1} > 0$ for all $d \ge 3$.
+  \item \emph{Self-contained finite range:} For all $4 \le d \le 229$, $a_{d,j} > 0$ for every $0 \le j < d$ with $j \ne 1$, and $4 a_{d,1} + a_{d,2} > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Self-contained geometric bridge and explicit external hypothesis]\label{thm:main4}\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+  \item (\cite[Lemma~15, Corollary~16]{deCastro2026}) $\Gamma_{d,c}$ is compatible for all $d \ge 4$ and $0 \le c \le \cstar$, fails compatibility at $d = 4$ whenever $c > \cstar$, and satisfies, for every $d \ge 4$ and $c \in \R$,
+  \begin{equation}\label{eq:cone-decomp}
+    H_d(t) = a_{d,0} A_{d,1}(t) + S_{d,1}(c) A_{d,2}(t) + \sum_{r=2}^{d-2} S_{d,r}(c) E_{d,c}^{(r)}(t) + a_{d,d-1} A_{d,d}(t).
+  \end{equation}
+  \item (\cite[Lemma~5, Theorem~8, Lemma~12]{deCastro2026}) For every $d \ge 1$, $|\Av_d(132,213)| = 2^{d-1}$; for every $m \ge 0$, $\Psi_{d,m}(x)_i = m(d+i-1)-x_i$ is a bijection $m P_d \to 2m R_d$ preserving $\Z^d$; and $\frac{1}{d!}\sum_{\sigma \in S_d} \gcd(\sigma)\, d^{r(\sigma)-2} y^{r(\sigma)-1} = K_d(y)$.
+  \item Under the even-dilation branch of Theorem~1.1 of Ardila, Supina, and Vindas-Mel\'endez~\cite{ASVM2020} (passed explicitly inside Lean~4 as \texttt{ASVMTheorem11Hypothesis}), for every $d \ge 1$ and $m \ge 0$, $|m P_d \cap \Z^d| = \sum_{q=0}^{d-1} 2^q C_{d,q} m^q$, and $H_d(t)$ is the unique polynomial of degree $< d$ satisfying~\eqref{eq:ehrhart-series}. Independently of that hypothesis, the lattice-point identity is directly verified for all $(d,m) \in \{1,2,3,4\} \times \{0,1,2\} \cup \{(3,3)\}$, together with $H_1 = H_2 = 1$ (\cite[Theorem~3]{deCastro2026}) and $H_3, \dots, H_6$ (\cite[Table~1]{deCastro2026}).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope boundaries and Fourier attribution]\label{rem:scope}
+Two aspects warrant explicit emphasis. First, in mathematical terms Theorem~\ref{thm:main1} + Theorem~\ref{thm:main4}(c) +~\cite[Theorem~1.1]{ASVM2020} resolves Conjecture~26 unconditionally; inside the Lean~4 kernel, all analytic claims about $H_d(t)$ (Theorems~\ref{thm:main1}--\ref{thm:main3}) are completely unconditional (standard axioms only), while the all-$d$ geometric Ehrhart link accepts \texttt{ASVMTheorem11Hypothesis} explicitly. Propositions~9 (equivalence with the discriminant Newton polytope~\cite{GKZ1990}) and~11 / Theorem~2 (strong tournament score sequences~\cite{Rehberg2025}) are outside scope and are not claimed. Second, while our lower-tail bound (Section~\ref{sec:lowertail}) avoids complex Cauchy integrals entirely, our Zone~2 peak upper bound (Section~\ref{sec:zonetwo}) uses \emph{classical Fourier inversion on $[-\pi,\pi]$} (cutoff $u_{\mathrm{split}} = \pi/4$).
+\end{remark}
+
+% =====================================================================
+\section{Geometric Bridge and Connected Cycle-Index Identity}\label{sec:geometry}
+% =====================================================================
+
+For clarity and completeness, we summarize the self-contained derivation of Theorem~\ref{thm:main4}(b)--(c), which mirrors \texttt{PermutahedraGeometryBridge.lean} and \texttt{PermutahedraASVMBridge.lean} line by line and credits de~Castro~\cite[\S2--\S5]{deCastro2026}.
+
+\begin{proposition}[Reverse-layered permutations and affine lattice equivalence]\label{prop:geom}
+For every $d \ge 1$ and $m \ge 0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+  \item $\pi \in \Av_d(132,213)$ if and only if $\pi$ is a reverse-layered permutation (concatenation of consecutive increasing blocks whose values decrease from left to right); hence $|\Av_d(132,213)| = 2^{d-1}$.
+  \item Define $2m R_d \subset \R^d$ by $a_1 \le \dots \le a_d$, $\sum_{i=1}^d a_i = m d(d-1)$, and $\sum_{i=1}^k a_i \ge m k(k-1)$ for $1 \le k < d$ (\cite[eqs.~(5)--(7)]{deCastro2026}). Then $\Psi_{d,m}(x)_i = m(d+i-1) - x_i$ maps $m P_d$ bijectively onto $2m R_d$, restricts to a bijection $m P_d \cap \Z^d \to 2m R_d \cap \Z^d$, and $m P_d \cap \Z^d \subseteq [m, md]^d$, $2m R_d \cap \Z^d \subseteq [0, 2m(d-1)]^d$.
+\end{enumerate}
+\end{proposition}
+
+\noindent\emph{Proof idea.}
+A permutation avoids $132$ and $213$ precisely when every prefix larger than an entry forms a contiguous high-value interval, indexed bijectively by its cut set $S \subseteq \{1, \dots, d-1\}$. Passing to the deficit coordinates $u_k = \sum_{i=1}^k a_i - m k(k-1)$ converts membership in $2m R_d$ into a piecewise-concave boundary system; subtracting the minimum positive kink expresses any point as a convex combination of images of reverse-layered vertices.
+
+\begin{proof}
+(i) For any cut set $S = \{s_1 < \dots < s_r\} \subseteq \{1, \dots, d-1\}$ (with $s_0 = 0$, $s_{r+1} = d$), the unique reverse-layered permutation $\pi_S$ places the numbers $\{d - s_{t} + 1, \dots, d - s_{t-1}\}$ in increasing order on positions $(s_{t-1}, s_t]$. Clearly no subsequence has pattern $132$ (if $i<j<k$ and $\pi_i < \pi_j$, then $i,j$ lie in the same block, forcing $\pi_k > \pi_j$ or $\pi_k < \pi_i$) or $213$ (if $\pi_j < \pi_i$, they lie in distinct blocks, forcing $\pi_k < \pi_i$). Conversely, if $\pi \in \Av_d(132,213)$ and $s$ is the position of $d$, avoiding $213$ forces $\pi_1 < \dots < \pi_s = d$, and avoiding $132$ forces every entry to the right of $s$ to be smaller than $\pi_1$, hence $\pi[1..s] = \{d-s+1, \dots, d\}$. Induction on $d - s$ yields $\pi = \pi_S$ for the unique descent set $S = \{k : \pi_k > \pi_{k+1}\}$, giving $2^{d-1}$ elements.
+
+(ii) The map $\Psi_{d,m}$ is an affine involution up to translation (linear part $-I$, integral shift $m(d+i-1) \in \Z$), so it preserves convex hulls and $\Z^d$. For a vertex $x = m \pi_S$ ($S$ with block boundaries $0 = s_0 < \dots < s_{r+1} = d$), inside each block $(s_{t-1}, s_t]$ we have $\pi_S(i) = d - s_t + (i - s_{t-1})$, so $\Psi_{d,m}(m\pi_S)_i = m(s_{t-1} + s_t - 1)$ is constant on each block and nondecreasing across blocks. Its prefix sum at $k = s_t$ equals $\sum_{u=1}^t m(s_u - s_{u-1})(s_{u-1} + s_u - 1) = m s_t(s_t - 1)$, and by convexity of $k \mapsto k(k-1)$ exceeds $m k(k-1)$ strictly inside blocks. Thus $\Psi_{d,m}(m P_d) \subseteq 2m R_d$. Conversely, for $a \in 2m R_d$ ($m \ge 1$; $m = 0$ gives the single point $0$), define the normalized deficit $u_k = \sum_{i=1}^k a_i - m k(k-1) \ge 0$ ($u_0 = u_d = 0$). Then $a_k \le a_{k+1} \iff u_{k-1} + u_{k+1} \ge 2 u_k - 2m$. Induction on the number of strict indices $\{k \in [d-1] : u_k > 0\}$ peels off $\lambda \Psi_{d,m}(m \pi_T)$, where $T = \{k \in [d-1] : u_k = 0\}$ and $\lambda \in (0,1]$ is minimal such that a new deficit vanishes, yielding $a \in \Psi_{d,m}(m P_d)$. Bounding-box inclusions follow immediately from $\pi_i \in [1,d]$ and $a_1 \ge 0$, $a_d = m d(d-1) - \sum_{i<d} a_i \le m d(d-1) - m(d-1)(d-2) = 2m(d-1)$.
+\end{proof}
+
+\begin{proposition}[Rado inclusion, Burnside average, and connected cycle index]\label{prop:burnside}
+Let $\Pi_d^{\mathrm{full}} = \conv\{(\sigma(0), \dots, \sigma(d-1)) : \sigma \in S_d\} \subset \R^d$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+  \item A monotone vector $a \in \R^d$ satisfies $a \in 2m\Pi_d^{\mathrm{full}}$ if and only if $a \in 2m R_d$. Consequently, $d!\, |2m R_d \cap \Z^d| = \sum_{\sigma \in S_d} |(2m\Pi_d^{\mathrm{full}})^\sigma \cap \Z^d|$.
+  \item (\cite[Lemma~12]{deCastro2026}) For every $d \ge 1$, letting $r(\sigma)$ be the number of cycles of $\sigma \in S_d$ (including $1$-cycles) and $\gcd(\sigma)$ the gcd of their lengths,
+  \begin{equation}\label{eq:lem12}
+    \frac{1}{d!} \sum_{\sigma \in S_d} \gcd(\sigma)\, d^{r(\sigma)-2} y^{r(\sigma)-1} = K_d(y).
+  \end{equation}
+  \item Assuming Theorem~1.1 of~\cite{ASVM2020} at even dilation $2m$---namely, for all $d \ge 1, m \ge 0, \sigma \in S_d$,
+  \begin{equation}\label{eq:asvm}
+    |(2m\Pi_d^{\mathrm{full}})^\sigma \cap \Z^d| = \sum_{\pi \in \Pi(\mathrm{cyc}(\sigma))} \left(\prod_{B \in \pi} \gcd(|c| : c \in B)\Bigl(\sum_{c \in B} |c|\Bigr)^{|B|-2}\right) (2m)^{r(\sigma) - |\pi|}
+  \end{equation}
+  (\cite[eq.~(12)]{deCastro2026})---we obtain $|m P_d \cap \Z^d| = \sum_{q=0}^{d-1} 2^q C_{d,q} m^q$ for all $d \ge 1, m \ge 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Every vertex $v$ of $\Pi_d^{\mathrm{full}}$ satisfies $\sum_i v_i = \binom{d}{2}$ and $\sum_{i=1}^k v_i \ge \binom{k}{2}$, so scaling by $2m$ gives the forward implication. Conversely, for any reverse-layered vertex $a = \Psi_{d,m}(m \pi_S)$ with block boundaries $0 = s_0 < \dots < s_{r+1} = d$, define two permutations $\sigma_+, \sigma_- \in S_d$ placing $\{s_{t-1}, \dots, s_t - 1\}$ in increasing and decreasing order, respectively, on $(s_{t-1}, s_t]$. Their average is $\frac{1}{2}(\sigma_+ + \sigma_-)_i = \frac{1}{2}(s_{t-1} + s_t - 1)$, so $a = m(\sigma_+ + \sigma_-) \in 2m\Pi_d^{\mathrm{full}}$. Since $S_d$ acts on $2m\Pi_d^{\mathrm{full}} \cap \Z^d$ by coordinate permutation and every orbit contains a unique monotone vector (in $2m R_d \cap \Z^d$), Burnside's lemma yields $d!\, |2m R_d \cap \Z^d| = \sum_{\sigma \in S_d} |(2m\Pi_d^{\mathrm{full}})^\sigma \cap \Z^d|$.
+
+(ii) Using the identity $\gcd(\sigma) = \sum_{h \mid \gcd(\sigma)} \varphi(h)$, swap the sums to obtain
+\[
+  \sum_{\sigma \in S_d} \gcd(\sigma)\, d^{r(\sigma)-2} y^{r(\sigma)-1} = \frac{1}{d^2 y} \sum_{h \mid d} \varphi(h) \sum_{\substack{\sigma \in S_d \\ h \mid |c|\;\forall c \in \mathrm{cyc}(\sigma)}} (dy)^{r(\sigma)}.
+\]
+Writing $m = d/h$ and letting $H_m(T)$ denote the inner sum over permutations of $[hm]$ whose cycle lengths are all multiples of $h$, conditioning on the cycle containing $hm$ gives $H_m(T) = \sum_{j=1}^m \binom{hm-1}{hj-1} (hj-1)!\, T\, H_{m-j}(T)$. Setting $g_m(T) = H_m(T)/(hm)!$ ($g_0 = 1$) gives $h m g_m(T) = T \sum_{k=0}^{m-1} g_k(T)$; differencing consecutive indices yields $h m g_m(T) = (T + h(m-1)) g_{m-1}(T)$, hence $g_m(T) = \binom{T/h + m - 1}{m}$. Setting $T = dy = hmy$ and noting $\binom{my + m - 1}{m} = \frac{my}{m}\binom{(1+y)m - 1}{m - 1} = y\binom{(1+y)m - 1}{m - 1}$ proves~\eqref{eq:lem12}.
+
+(iii) Sum~\eqref{eq:asvm} over $\sigma \in S_d$, group by the induced set partition of $[d]$ into unions of cycles in each block $B$, and isolate the block containing $d$ of size $n \in \{1, \dots, d\}$. By~\eqref{eq:lem12}, the normalized polynomial $Q_d(z) \coloneqq \frac{1}{d!} \sum_{\sigma \in S_d} \mathrm{RHS}_{\eqref{eq:asvm}}(d, z/2, \sigma)$ satisfies $Q_0 = 1$ and the exponential ODE
+\begin{equation}\label{eq:Fpoly-ode}
+  d Q_d(z) = \sum_{n=1}^d n K_n(z) Q_{d-n}(z) \qquad (d \ge 1).
+\end{equation}
+Since $\Fpoly_d(y) = [u^d]\exp K(u,y)$ satisfies the exact same ODE and initial condition $\Fpoly_0 = 1$, uniqueness gives $Q_d = \Fpoly_d$. Evaluating at $z = 2m$ yields $|m P_d \cap \Z^d| = |2m R_d \cap \Z^d| = \Fpoly_d(2m) = \sum_{q=0}^{d-1} 2^q C_{d,q} m^q$.
+\end{proof}
+
+Note that $\Pi_d^{\mathrm{full}}$ is translated by $-(1,\dots,1)$ from the $\{1,\dots,d\}$-permutahedron; translation preserves $\Z^d$ and commutes with coordinate permutations. Independently of~\eqref{eq:asvm}, direct exact lattice-point enumeration confirms $|m P_d \cap \Z^d| = \Fpoly_d(2m)$ on all $13$ pairs $(d,m) \in \{1,2,3,4\} \times \{0,1,2\} \cup \{(3,3)\}$ (e.g., $(3,3) \mapsto 25$, $(4,1) \mapsto 16$, $(4,2) \mapsto 76$; inside Lean \texttt{small\_lattice\_counts}), and our Python verifier independently checks~\eqref{eq:asvm} on $14$ explicit cycle-type cases ($12$ with non-unit $\gcd \in \{2,3,4\}$).
+
+\begin{table}[ht]
+\centering
+\caption{Base cases $H_1, H_2$ (\cite[Theorem~3]{deCastro2026}) and initial nonconstant Ehrhart numerators $H_3, \dots, H_6$ (\cite[Table~1]{deCastro2026}), together with exact coordinates $a_{d,j}$, verified by direct symbolic evaluation in Lean~4 (\texttt{NonVacuityStatement}) and Python.}
+\label{tab:small-h}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+$d$ & $H_d(t)$ (ascending coefficients) & $H_d(1)$ & Coordinates $(a_{d,0}, \dots, a_{d,d-1})$ \\
+\midrule
+1 & $1$ & $1$ & $(1)$ \\
+2 & $1$ & $1$ & $(1, 0)$ \\
+3 & $1 + 2t + t^2 = (t+1)^2$ & $4$ & $(1, 0, 1)$ \\
+4 & $1 + 12t + 18t^2 + t^3$ & $32$ & $(1,\, \tfrac{1}{6},\, \tfrac{19}{6},\, 1)$ \\
+5 & $1 + 54t + 236t^2 + 106t^3 + 3t^4$ & $400$ & $(1,\, 0,\, \tfrac{22}{3},\, \tfrac{16}{3},\, 3)$ \\
+6 & $1 + 241t + 2529t^2 + 3438t^3 + 696t^4 + 7t^5$ & $6912$ & $(1,\, \tfrac{7}{30},\, \tfrac{181}{15},\, \tfrac{497}{30},\, \tfrac{311}{15},\, 7)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Repair Cone, Root Simplicity, Strict Interlacing, and ULC}\label{sec:repair}
+% =====================================================================
+
+We formalize and sharpen the refined Eulerian theory of~\cite[\S5--\S6]{deCastro2026} (module \texttt{Permutahedra\allowbreak RepairCone.lean}).
+
+\begin{lemma}[Refined Eulerian identities and Worpitzky transform~{\cite[Lemma~13]{deCastro2026}}]\label{lem:worpitzky}
+For all $d \ge 1$ and $1 \le i \le d$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+  \item $A_{d+1,i}(t) = \sum_{k=1}^{i-1} t A_{d,k}(t) + \sum_{k=i}^{d} A_{d,k}(t)$ ($1 \le i \le d+1$); hence $A_{d,i+1}(t) - A_{d,i}(t) = (t-1) A_{d-1,i}(t)$ ($d \ge 2$, $1 \le i < d$) and $A_{d,d}(t) = t A_{d,1}(t)$ ($d \ge 2$).
+  \item For every $m \ge 0$,
+  \[
+    \sum_{k=0}^{\min(d-1, m)} \bigl([t^k] A_{d,i}(t)\bigr) \binom{m - k + d - 1}{d - 1} = m^{i-1} (m+1)^{d-i}.
+  \]
+  \item The polynomials $\{A_{d,1}, \dots, A_{d,d}\}$ are linearly independent over $\R$. Moreover, if $L(m) = \sum_{q=0}^{d-1} 2^q C_{d,q} m^q$, then $H_d(t) = \sum_{j=0}^{d-1} a_{d,j} A_{d,j+1}(t)$ is the unique polynomial of degree $< d$ with $[t^m](H_d(t)/(1-t)^d) = L(m)$ for all $m \ge 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Deleting the first entry $i$ of $\pi \in S_{d+1}$ and standardizing the remaining $d$ entries yields a permutation $\pi' \in S_d$ with first entry $k \in [d]$; a descent occurs at position $1$ iff $k < i$. Subtracting consecutive rows yields $A_{d,i+1} - A_{d,i} = (t-1) A_{d-1,i}$, and summing $i=1$ vs.\ $i=d$ gives $A_{d,d}(t) = t A_{d,1}(t)$.
+
+(ii) Proceed by induction on $d$. For $d = 1$, $A_{1,1} = 1$ and both sides equal $1$. For $d + 1$, substitute (i) and apply the binomial identity $\binom{n}{d} = \sum_{u=0}^{n} \binom{u-1}{d-1}$ together with telescoping of $\sum_{k=1}^d m^{k-1}(m+1)^{d-k} = (m+1)^d - m^d$ (splitting at $k < i$ versus $k \ge i$): the $k < i$ part sums $\sum_{r=0}^{m-1} ((r+1)^{i-1} - r^{i-1})(r+1)^{d+1-i}$ shifted, matching $m^{i-1}(m+1)^{d+1-i}$ directly by forward differencing in $m$.
+
+(iii) By (ii), if $\sum_{j=0}^{d-1} u_j A_{d,j+1} = 0$, then the polynomial $P(x) = \sum_{j=0}^{d-1} u_j x^j (x+1)^{d-1-j}$ vanishes at every $m \in \N$, so $P \equiv 0$; evaluating $P(x)/(x+1)^{d-1}$ as a polynomial in $y = x/(x+1)$ forces $u_j = 0$ for all $j$. For $H_d$, writing $m^q = m^q((m+1) - m)^{d-1-q} = \sum_{j=q}^{d-1} (-1)^{j-q}\binom{d-1-q}{j-q} m^j (m+1)^{d-1-j}$ and applying (ii) gives $[t^m](H_d/(1-t)^d) = \sum_{q=0}^{d-1} 2^q C_{d,q} m^q$. Uniqueness follows from induction on $m$ since $\binom{d-1}{d-1} = 1$.
+\end{proof}
+
+\begin{lemma}[Finite-repair cone exclusion criterion]\label{lem:cone-excl}
+If $1 \le d$, $R \le j < d$, and $a_{d,j} < 0$, then for every $c \in \R$, $H_d \notin \cone(\Gamma_{d,c}^{(R)})$.
+\end{lemma}
+
+\begin{proof}
+Express every generator $f \in \Gamma_{d,c}^{(R)}$ in the basis $\{A_{d,1}, \dots, A_{d,d}\}$. For $f = A_{d,i}$, all coordinates are nonnegative. For $f = E_{d,c}^{(r)} = A_{d,r+1} - c A_{d,r}$ with $2 \le r \le R$, its only possibly negative coordinate is at $A_{d,r}$, i.e., index $k = r - 1 \le R - 1 < j$. Thus every $P \in \cone(\Gamma_{d,c}^{(R)})$ has nonnegative $A_{d,j+1}$-coordinate. By linear independence (Lemma~\ref{lem:worpitzky}(iii)), the $A_{d,j+1}$-coordinate of $H_d$ is $a_{d,j} < 0$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Telescoping decomposition~{\cite[Corollary~16]{deCastro2026}}]\label{lem:telescoping}
+For every $d \ge 4$ and $c \in \R$, identity~\eqref{eq:cone-decomp} holds identically in $\R[t]$.
+\end{lemma}
+
+\begin{proof}
+Observe that $S_{d,r}(c) - c S_{d,r+1}(c) = a_{d,r}$ for $1 \le r \le d - 3$, and $S_{d,d-2}(c) = a_{d,d-2}$. Expanding $\sum_{r=2}^{d-2} S_{d,r}(c)(A_{d,r+1} - c A_{d,r})$ and shifting the second sum collects $a_{d,j} A_{d,j+1}$ for $1 \le j \le d - 2$; adding $a_{d,0} A_{d,1}$ and $a_{d,d-1} A_{d,d}$ recovers~\eqref{eq:Hpoly}.
+\end{proof}
+
+\begin{proposition}[Compatibility, sharpness, strict interlacing, and strict ULC]\label{prop:interlace-ulc}
+Let $d \ge 4$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+  \item (\cite[Lemmas~14--15]{deCastro2026}) Let $\gamma_1 < \dots < \gamma_{d-2} < \gamma_{d-1} = 0$ be the $d - 1$ simple roots of $A_{d,d}(t) = t A_{d,1}(t)$, and define the nodal derivative factors $g_j(t) = \prod_{k \ne j}(t - \gamma_k)$. For every $0 \le c \le \cstar$ and every $f \in \Gamma_{d,c}$, all partial-fraction residues $\rho_j(f) \coloneqq f(\gamma_j) / g_j(\gamma_j)$ are nonnegative ($1 \le j \le d-1$). Consequently $\Gamma_{d,c}$ is compatible. For every $c > \cstar$, $\Gamma_{4,c}$ is not compatible.
+  \item \emph{Strict interlacing and simplicity:} If $0 \le c \le \cstar$, $a_{d,d-1} > 0$, $S_{d,1}(c) > 0$, and $S_{d,r}(c) \ge 0$ for all $2 \le r \le d - 2$, then $\deg H_d = d - 1$, $H_d$ has $d - 1$ simple strictly negative real roots, and $H_d \prec_{\mathrm{strict}} A_{d,d}$.
+  \item \emph{Strict ultra-log-concavity:} Any polynomial $P \in \R[t]$ of degree $N \ge 1$ with positive leading coefficient and $N$ simple strictly negative real roots is strictly ultra-log-concave of order $N$, strictly log-concave, and unimodal.
+\end{enumerate}
+\end{proposition}
+
+\noindent\emph{Proof idea.}
+The key enhancement beyond~\cite[Corollary~16]{deCastro2026} is strict positivity of the $A_{d,2}$-residues $\rho_j(A_{d,2}) > 0$ at every negative root $\gamma_j$ of $A_{d,1}$. Because $S_{d,1}(c) > 0$ multiplies $A_{d,2}$ in~\eqref{eq:cone-decomp}, and $H_d(0) = a_{d,0} = 1 > 0$ gives $\rho_{d-1}(H_d) > 0$ at $\gamma_{d-1} = 0$, every residue $\rho_j(H_d)$ is \emph{strictly} positive. Hence $H_d(\gamma_j)$ strictly alternates in sign across $\gamma_1 < \dots < \gamma_{d-1} = 0$, and since $[t^{d-1}]H_d = a_{d,d-1} > 0$, the intermediate value theorem produces one root in $(-\infty, \gamma_1)$ and one root in each open interval $(\gamma_j, \gamma_{j+1})$.
+
+\begin{proof}
+(i) For $d \ge 3$, $A_{d,1}$ is monic of degree $d - 2$ with $d - 2$ simple strictly negative roots (since $A_{d,1}$ satisfies the differential-insertion recurrence $A_{d+1,1}(t) = (1 + (d-1)t) A_{d,1}(t) + t(1-t) A_{d,1}'(t)$), so $A_{d,d}(t) = t A_{d,1}(t)$ is monic of degree $d - 1$ with simple roots $\gamma_1 < \dots < \gamma_{d-2} < \gamma_{d-1} = 0$. The differential insertion operators $L_d, R_d$ from~\cite[Lemma~15]{deCastro2026} express the refined Eulerian row $d+1$ from row $d$, establishing inductively that for $1 \le j \le d - 2$,
+\[
+  0 < \rho_j(A_{d,2}), \qquad \cstar\, \rho_j(A_{d,r}) \le \rho_j(A_{d,r+1}) \quad (2 \le r \le d - 2),
+\]
+while at $\gamma_{d-1} = 0$, $A_{d,1}(0) = 1$ and $A_{d,i}(0) = 0$ for $i \ge 2$ (so $E_{d,c}^{(r)}(0) = 0$). By algebraic Lagrange interpolation on $\{\gamma_1, \dots, \gamma_{d-1}\}$, any nonzero polynomial $P$ of degree $\le d-1$ with $[t^{d-1}]P \ge 0$ and $\rho_j(P) \ge 0$ splits over $\R$ (nonnegative-residue criterion,~\cite[Lemma~14]{deCastro2026}). At $d = 4$, $A_{4,1}(t) = 1 + 4t + t^2$ has root $\gamma_2 = -2 + \sqrt{3} = -\cstar$, where $A_{4,2}(t) = 4t + 2t^2$ and $A_{4,3}(t) = 2t + 4t^2$ yield $\rho_2(A_{4,3}) / \rho_2(A_{4,2}) = (2 + 4\gamma_2)/(4 + 2\gamma_2) = 2 - \sqrt{3} = \cstar$; for any $c > \cstar$, choosing $\delta \in (\cstar, \min(c, 1/2))$ makes a positive combination of $E_{4,c}^{(2)}$ and $A_{4,1}, A_{4,4}$ have negative discriminant, refuting compatibility.
+
+(ii) By~\eqref{eq:Hpoly}, $\deg H_d \le d - 1$ and $[t^{d-1}]H_d = a_{d,d-1} > 0$, since $\deg A_{d,i} \le d - 2$ for $i < d$ and $A_{d,d}$ is monic of degree $d - 1$. At each $j \in \{1, \dots, d-2\}$, substitute~\eqref{eq:cone-decomp} into $\rho_j(H_d)$: every term is nonnegative by (i) and the hypotheses, while the term $S_{d,1}(c)\,\rho_j(A_{d,2})$ is \emph{strictly} positive because $S_{d,1}(c) > 0$ and $\rho_j(A_{d,2}) > 0$. At $j = d - 1$ ($\gamma_{d-1} = 0$), $H_d(0) = a_{d,0} = 1$ and $g_{d-1}(0) = \prod_{k=1}^{d-2}(-\gamma_k) > 0$, so $\rho_{d-1}(H_d) > 0$. Since $\operatorname{sgn}(g_j(\gamma_j)) = (-1)^{d-1-j}$, we obtain $(-1)^{d-1-j} H_d(\gamma_j) > 0$ for all $1 \le j \le d - 1$. For $t \to -\infty$, $(-1)^{d-1} H_d(t) > 0$ since $[t^{d-1}]H_d > 0$, opposing the sign of $H_d(\gamma_1)$. By the intermediate value theorem, $H_d$ has roots $\theta_1 \in (-\infty, \gamma_1)$ and $\theta_j \in (\gamma_{j-1}, \gamma_j)$ for $2 \le j \le d - 1$. These are $d - 1$ distinct strictly negative roots (since $\gamma_{d-1} = 0$), strictly interlacing $\gamma_1 < \dots < \gamma_{d-1}$.
+
+(iii) Factoring $P(t) = a \prod_{i=1}^N (t + r_i)$ with $a, r_i > 0$ gives $h_k > 0$ for all $0 \le k \le N$. Strict Newton inequalities hold by induction on $N$: for $N = 2$, $P(t) = a(t+r_1)(t+r_2)$ with $r_1 \ne r_2$ satisfies $(h_1/2)^2 - h_0 h_2 = \frac{a^2}{4}(r_1 - r_2)^2 > 0$. For $N \ge 3$, Rolle's theorem implies that both $P'(t)$ and the reversed derivative $(t^N P(1/t))'$ have degree $N - 1$, positive leading coefficient, and $N - 1$ simple strictly negative roots. Applying the induction hypothesis to $P'$ gives the strict Newton inequality for $1 \le k \le N - 2$ (since $\frac{k h_k}{\binom{N-1}{k-1}} = N \frac{h_k}{\binom{N}{k}}$), and applying it to $(t^N P(1/t))'$ gives $k = N - 1$. Since $\binom{N}{k}^2 > \binom{N}{k-1}\binom{N}{k+1}$, strict ULC implies strict log-concavity $h_k^2 > h_{k-1} h_{k+1}$, which implies unimodality.
+\end{proof}
+
+% =====================================================================
+\section{Disproof of the Section~10 Single-Repair Route (Theorem~\texorpdfstring{\ref{thm:main2}}{1.3})}\label{sec:singlerepair}
+% =====================================================================
+
+We now prove Theorem~\ref{thm:main2} (modules \texttt{Permutahedra\allowbreak SingleRepairBase.lean}, \texttt{Tails.lean}, and \texttt{Disproof.lean}). Write $K_n(y) = \sum_{q=0}^{n-1} \kappa_{n,q} y^q$ and denote the generalized harmonic sums by $H_m^{(p)} = \sum_{r=1}^{m-1} r^{-p}$ (so $H_m^{(1)} = \sum_{r=1}^{m-1} 1/r$ and $H_1^{(p)} = 0$).
+
+\subsection{Harmonic Expansion and General Asymptotic}\label{subsec:asymp}
+
+\begin{lemma}[Harmonic expansion of $K_n$ and difference recurrence for $\Fpoly_d$]\label{lem:harmonic}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+  \item For every $n \ge 1$, $\kappa_{n,0} = \frac{1}{n}$ and for $q \ge 1$,
+  \[
+    \kappa_{n,q} = \frac{1}{n^2} \sum_{\substack{h \mid n \\ n/h \ge q+1}} \varphi(h) \left(\frac{n}{h}\right)^q e_q\!\left(1, \frac{1}{2}, \dots, \frac{1}{n/h - 1}\right) \ge 0,
+  \]
+  where $e_q$ is the $q$-th elementary symmetric polynomial.
+  \item Setting $E_d(y) = \Fpoly_d(y) - \Fpoly_{d-1}(y)$ ($d \ge 1$), we have $C_{d,0} = 1$, $0 \le C_{d-1,q} \le C_{d,q}$, and
+  \begin{equation}\label{eq:C123}
+    \begin{aligned}
+      C_{d,1} &= P_1(d), \qquad C_{d,2} = P_2(d) + \tfrac{1}{2} S_2(d), \\
+      C_{d,3} &= P_3(d) + \sum_{n=1}^d \kappa_{n,2} C_{d-n,1} + \tfrac{1}{6} \sum_{n=1}^d \kappa_{n,1} S_2(d-n),
+    \end{aligned}
+  \end{equation}
+  where $P_q(d) \coloneqq \sum_{n=1}^d \kappa_{n,q}$ and $S_2(m) \coloneqq \sum_{n=1}^m \kappa_{n,1} C_{m-n,1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For $m = d/h \ge 1$, factoring $\binom{(1+y)m - 1}{m - 1} = \prod_{r=1}^{m-1}\bigl(1 + \frac{m}{r} y\bigr)$ immediately yields $[y^q]\binom{(1+y)m-1}{m-1} = m^q e_q(1, \tfrac{1}{2}, \dots, \tfrac{1}{m-1})$ (zero if $m \le q$). At $q = 0$, $\sum_{h \mid n} \varphi(h) = n$, so $\kappa_{n,0} = n/n^2 = 1/n$.
+
+(ii) Since $K(u,0) = \sum_{n \ge 1} u^n / n = -\log(1-u)$, we have $\exp K(u,y) = (1-u)^{-1} \exp \widetilde{K}(u,y)$, where $\widetilde{K}(u,y) = \sum_{n \ge 1} (K_n(y) - \frac{1}{n}) u^n$ has strictly nonnegative coefficients. Thus $\Fpoly_d(y) - \Fpoly_{d-1}(y) = [u^d]\exp \widetilde{K}(u,y)$ has nonnegative coefficients, giving $C_{d,0} = 1$ and $C_{d,q} \ge C_{d-1,q} \ge 0$. Extracting $[y^1], [y^2], [y^3]$ from $(1-u)^{-1}\bigl(1 + \widetilde{K} + \frac{1}{2}\widetilde{K}^2 + \frac{1}{6}\widetilde{K}^3\bigr)$ yields~\eqref{eq:C123}.
+\end{proof}
+
+\begin{proposition}[General asymptotic of $a_{d,j}$]\label{prop:asymp}
+For every $q \ge 1$, there exists $B_q > 0$ such that for all $d \ge 3$,
+\[
+  C_{d,q} \le B_q\, d^{q-1} (\log d)^{\max(q, 3)}.
+\]
+Consequently, for every $j \ge 1$, there exist $C_j > 0$ and $D_j \ge 2$ such that for all $d \ge D_j$,
+\[
+  \left| a_{d,j} - \frac{(-1)^j}{j!} d^j \right| \le C_j\, d^{j-1} (\log d)^{\max(j, 3)}.
+\]
+\end{proposition}
+
+\noindent\emph{Proof idea.}
+Strong induction on $q$ bounds the connected sum $P_q(d)$ using $e_q(1, \dots, \frac{1}{m-1}) \le (H_m^{(1)})^q / q!$ and $\varphi(h) \le h$: for $q = 1$, summing $\frac{1}{hm} H_m^{(1)}$ over $hm \le d$ produces three logarithmic factors $(\log d)^3$, explaining why the exponent is $\max(q, 3)$ rather than $q$ at $q = 1, 2$ (and likewise $\max(j, 3)$ in $a_{d,j}$). Substituting into~\eqref{eq:acoeff}, the $q = 0$ term $(-1)^j \binom{d-1}{j} = \frac{(-1)^j}{j!} d^j + O_j(d^{j-1})$ strictly dominates every $1 \le q \le j$ term.
+
+\begin{proof}
+For $d \ge 3$, $H_{d+1}^{(1)} \le 1 + \log d \le 2 \log d$. For any $q \ge 1$ and $m = n/h \ge 2$, nonnegativity gives $e_q(1, \dots, \frac{1}{m-1}) \le (H_m^{(1)})^q$. Summing over $n = hm \le d$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item For $q = 1$: using $\varphi(h) \le h$,
+  \begin{equation}\label{eq:P1-cube}
+    P_1(d) = \sum_{h=1}^{\lfloor d/2 \rfloor} \frac{\varphi(h)}{h^2} \sum_{m=2}^{\lfloor d/h \rfloor} \frac{H_m^{(1)}}{m}
+    \le \sum_{h=1}^{\lfloor d/2 \rfloor} \frac{1}{h} \cdot \frac{(H_{d+1}^{(1)})^2}{2}
+    \le \frac{1}{2} (H_{d+1}^{(1)})^3,
+  \end{equation}
+  since $\sum_{m=2}^M \frac{H_m^{(1)}}{m} = \sum_{1 \le r < m \le M} \frac{1}{rm} \le \frac{1}{2}(H_{M+1}^{(1)})^2$. Thus $C_{d,1} \le 4(\log d)^3$.
+  \item For $q = 2$: $\kappa_{n,2} \le \sum_{h \mid n} \frac{1}{h} (H_m^{(1)})^2$, so $P_2(d) \le \sum_{h \le d} \frac{1}{h} \cdot \frac{d}{h} (H_{d+1}^{(1)})^2 \le 2 d (H_{d+1}^{(1)})^2 = O(d (\log d)^2)$, and $S_2(d) \le C_{d,1}^2 = O((\log d)^6) = O(d (\log d)^3)$.
+  \item For $q \ge 3$: $P_q(d) \le \sum_{h \le d} \frac{1}{h} \sum_{m \le d/h} m^{q-2} (H_{d+1}^{(1)})^q = O_q(d^{q-1} (\log d)^q)$. By the recurrence $q C_{d,q} = q P_q(d) + \sum_{r=1}^{q-1} r \sum_{n=1}^d \kappa_{n,r} C_{d-n,q-r}$ and strong induction, each convolution term satisfies $\sum_{n=1}^d \kappa_{n,r} C_{d-n,q-r} \le P_r(d) C_{d,q-r} = O_q\bigl(d^{r-1} d^{q-r-1} (\log d)^{\max(r,3)+\max(q-r,3)}\bigr) = O_q(d^{q-1}(\log d)^q)$ because $d^{-1}(\log d)^C$ is bounded for $d \ge 3$.
+\end{itemize}
+In~\eqref{eq:acoeff}, separate $q = 0$: $\bigl|\binom{d-1}{j} - \frac{d^j}{j!}\bigr| \le j^2 d^{j-1}$ for $d \ge j$, while each $1 \le q \le j$ contributes at most $\binom{d-1-q}{j-q} 2^q C_{d,q} \le \frac{2^q}{(j-q)!} B_q d^{j-1} (\log d)^{\max(j,3)}$. Summing over $q = 1, \dots, j$ completes the proof.
+\end{proof}
+
+Parts~(d) and~(e) of Theorem~\ref{thm:main2} follow immediately: for odd $j = 2k+1$, $(\log d)^{\max(j,3)} / d \to 0$ gives $D_k$ with $a_{d,2k+1} < 0$ for all $d \ge D_k$; given any $R \ge 0$, take $j = 2R + 1 \ge R$ and $d = \max(D_R, 2R + 3)$ (independent of $c$) and invoke Lemma~\ref{lem:cone-excl}.
+
+\subsection{Elementary Analytic Tails (\texorpdfstring{$d \ge 305$}{d >= 305} for \texorpdfstring{$j=1$}{j=1}, \texorpdfstring{$d \ge 1820$}{d >= 1820} for \texorpdfstring{$j=3$}{j=3})}\label{subsec:sr-tails}
+
+\begin{lemma}[Six-prime rational logarithm enclosures]\label{lem:primelogs}
+Using the elementary identity $2 \log p = \log q + \log\bigl(1 + \frac{p^2-q}{q}\bigr)$ together with $x - \frac{x^2}{2} \le \log(1+x) \le x - \frac{x^2}{2} + \frac{x^3}{3}$ ($x \ge 0$) and $\log 2 \in (0.693147, 0.693148)$, the pairs $(p,q) \in \{(3,8),(5,24),(7,48),(11,120),(13,168)\}$ yield:
+\begin{align*}
+  \log 3 &\in [1.0983,\, 1.09865], &
+  \log 5 &\in [1.6092,\, 1.60946], &
+  \log 7 &\in [1.9457,\, 1.9460], \\
+  \log 11 &\in [2.3976,\, 2.3980], &
+  \log 13 &\in [2.5647,\, 2.5650].
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Each $q$ factors over previously bounded primes ($8=2^3$, $24=2^3 \cdot 3$, $48=2^4 \cdot 3$, $120=2^3 \cdot 3 \cdot 5$, $168=2^3 \cdot 3 \cdot 7$) with $p^2 - q = 1$; direct rational arithmetic on the cubic Taylor bounds gives every interval (verified formally in \texttt{prime\_log\_bounds}).
+\end{proof}
+
+\begin{proposition}[Analytic tail for $j = 1$]\label{prop:a1-tail}
+For every $d \ge 305$, $a_{d,1} < 0$.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:acoeff}, $a_{d,1} = 2 C_{d,1} - (d-1)$. By~\eqref{eq:P1-cube} and $H_{d+1}^{(1)} \le 1 + \log d$, we have $2 C_{d,1} \le (1 + \log d)^3$. Writing $305 = 2^2 \cdot 3 \cdot 5^2 \cdot (1 + \frac{1}{60})$ and applying Lemma~\ref{lem:primelogs} with $\log(1 + \frac{1}{60}) \le \frac{1}{60}$ gives $\log 305 \le 5.7206$ (and $\log 305 \ge 8\log 2 > 5$). For $t \ge 305$, $h(t) = (1+\log t)^2/t$ has derivative $(1+\log t)(1-\log t)/t^2 < 0$, so $3 h(t) \le 3 h(305) \le 3(6.7206)^2/305 < 0.445 < 1$. Thus $f(t) = t - 1 - (1+\log t)^3$ satisfies $f'(t) = 1 - 3 h(t) > 0$ on $[305,\infty)$ and $f(305) \ge 304 - (6.7206)^3 > 304 - 303.546 > 0$.
+\end{proof}
+
+\begin{proposition}[Analytic tail for $j = 3$]\label{prop:a3-tail}
+For every $d \ge 1820$, $a_{d,3} < 0$.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:acoeff} and~\eqref{eq:C123},
+\[
+  a_{d,3} = -\binom{d-1}{3} + 2\binom{d-2}{2} C_{d,1} - 4(d-3) C_{d,2} + 8 C_{d,3},
+\]
+with $C_{d,2} \ge P_2(d)$ and $C_{d,3} \le P_3(d) + C_{d,1} P_2(d) + \frac{1}{6} C_{d,1}^3$ (using monotonicity of $C_{m,1}$ and $S_2(m) \le C_{d,1}^2$). Using explicit mean-value-theorem antiderivative telescoping for $F_1(x), F_2(x), F_3(x)$ (splitting small divisors $h \le 10$ via exact rational harmonic sums and bounding tail divisors $h \ge 11$ via $\sum_{h \ge 11} \varphi(h)/h^s$), \texttt{a3\_poly\_enclosures} establishes for all $d \ge 1800$ (with $L = \log d$):
+\begin{align*}
+  C_{d,1} &\le p_C(L) \coloneqq 0.375\, L^3 - 1.5367\, L^2 + 5.5405\, L - 5.3161, \\
+  d\,(0.6539\, L^2 - 0.9329\, L - 0.0884) &\le P_2(d) \le d\, p_P(L), \qquad p_P(L) \coloneqq 0.6952\, L^2 - 1.0384\, L + 0.3098, \\
+  P_3(d) &\le d^2\,(0.0928\, L^3 - 0.0026\, L^2 - 0.3158\, L + 0.2109).
+\end{align*}
+For $d \ge 1820$, we have $\binom{d-1}{3} \ge \frac{d^3}{6} - d^2$, $2\binom{d-2}{2} \le d^2$, and $d - 3 \ge \frac{599}{600} d$. Combining $p_C(L) - 4 \cdot \frac{599}{600}(0.6539 L^2 - 0.9329 L - 0.0884) + 8(0.0928 L^3 - 0.0026 L^2 - 0.3158 L + 0.2109) \le p_K(L) \coloneqq 1.1174\, L^3 - 4.1687\, L^2 + 6.7395\, L - 3.2759$ yields
+\[
+  \frac{a_{d,3}}{d^3} \le -\frac{1}{6} + \frac{1}{d} + \frac{p_K(L)}{d} + 8\,\frac{p_C(L)}{d}\cdot\frac{p_P(L)}{d} + \frac{4}{3}\left(\frac{p_C(L)}{d}\right)^3.
+\]
+From $1820 = 2^2 \cdot 5 \cdot 7 \cdot 13$ and Lemma~\ref{lem:primelogs}, $L_0 = \log 1820 \in [7.5058, 7.5068]$. Each function $t \mapsto p(\log t)/t$ ($p \in \{p_K, p_C, p_P\}$) is nonincreasing on $[1820, \infty)$ because $p'(u) \le p(u)$ for all $u \ge 7.5$. At $d = 1820$, $p_K(L_0) \le 285.15$, $p_C(L_0) \le 108.35$, and $p_P(L_0) \le 31.70$, giving
+\[
+  \frac{a_{d,3}}{d^3} \le -\frac{1}{6} + \frac{1}{1820} + \frac{285.15}{1820} + 8\cdot\frac{108.35}{1820}\cdot\frac{31.70}{1820} + \frac{4}{3}\left(\frac{108.35}{1820}\right)^3 < -0.00083 < 0. \qedhere
+\]
+\end{proof}
+
+\subsection{Exact Small-\texorpdfstring{$d$}{d} Values and Finite Kernel Certificate (\texorpdfstring{$1 \le d \le 1819$}{1 <= d <= 1819})}\label{subsec:sr-finite}
+
+Direct exact rational arithmetic yields $a_{2,1} = a_{3,1} = a_{5,1} = 0$, $a_{4,1} = 1/6 > 0$, $a_{6,1} = 7/30 > 0$, and $a_{7,1} = -1/15$ ($\alpha_{7,1} = 7!(-1/15) = -336$). To bridge $4 \le d \le 1819$ with zero external tables, \texttt{PermutahedraSingleRepairDisproof.lean} runs a pure-$\N$, strictly \texttt{propext}-only, one-dimensional Kronecker-packed dyadic certificate (\texttt{checkA1A3Cert}, scale $2^{64}$, with uniform integer error slacks and verified totient table \texttt{checkPhiCert}) confirming:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item $a_{d,1} < 0$ for all $7 \le d \le 304$ (joining Proposition~\ref{prop:a1-tail} at $d = 305$);
+  \item $a_{d,3} > 0$ for all $4 \le d \le 1214$, and $a_{d,3} < 0$ for all $1215 \le d \le 1819$ (joining Proposition~\ref{prop:a3-tail} at $d = 1820$).
+\end{itemize}
+Independently, our Python verifier (\texttt{verify/verify\_permutahedra\_certs.py}) checks the sign transition through $d = 1216$ using outward-rounded arbitrary-precision dyadic interval arithmetic at scale $2^{128}$ (cross-checked against the exact integer ODE on $4 \le d \le 229$), finding $a_{1214,3} \approx +57{,}683.38 > 0$, $a_{1215,3} \approx -74{,}799.23 < 0$, and $a_{1216,3} \approx -179{,}621.46 < 0$. Applying Lemma~\ref{lem:cone-excl} at $d = 1215$, $R = j = 3$ establishes $H_{1215} \notin \cone(\Gamma_{1215,c}^{(3)})$ for all $c \ge 0$, completing the proof of Theorem~\ref{thm:main2}.
+
+% =====================================================================
+\section{Pointwise Convolution Dominance and Uniform Zone~1 (\texorpdfstring{$d \ge 165$}{d >= 165})}\label{sec:zone1}
+% =====================================================================
+
+Define the \emph{reversed coordinate polynomial} $\Rpoly_d(z) \coloneqq \sum_{m=0}^{d-1} a_{d,d-1-m} z^m$ ($d \ge 1$) and the \emph{reversed connected polynomial}
+\[
+  J_n(z) \coloneqq \sum_{h \mid n} \frac{\varphi(h)}{h^2} (z-1)^{n - n/h} \Pker_{n/h}(z) \qquad (n \ge 1).
+\]
+Substituting $y = 2/(z-1)$ into~\eqref{eq:Fpoly-ode} and clearing $(z-1)^{d-1}$ yields the reversed exponential ODE (\texttt{RPoly\_ode})
+\begin{equation}\label{eq:Rpoly-ode}
+  d\,\Rpoly_d(z) = d\, J_d(z) + (z - 1) \sum_{k=1}^{d-1} k\, J_k(z)\, \Rpoly_{d-k}(z) \qquad (d \ge 1),
+\end{equation}
+with exact initial kernels
+\[
+  J_1(z) = 1, \quad
+  J_2(z) = \tfrac{1}{2}(1+z), \quad
+  J_3(z) = \tfrac{1}{3}(4+z+z^2), \quad
+  J_4(z) = \tfrac{1}{12}(27 + 29z + 5z^2 + 3z^3).
+\]
+
+\begin{lemma}[Pointwise convolution dominance for $\Pker_n$]\label{lem:conv-dom}
+For all integers $n, s \ge 1$ and $m \ge 0$,
+\[
+  [z^m]\bigl(\Pker_n(z)\Pker_s(z)\bigr) \le \frac{c_n c_s}{c_{n+s}}\, [z^m]\Pker_{n+s}(z).
+\]
+\end{lemma}
+
+\noindent\emph{Proof idea.}
+Factor out the constant terms $c_n, c_s, c_{n+s}$ so that each normalized kernel $\Pker_N(z)/c_N$ becomes $\prod_{q=1}^{N-1}(1 + \psi(q/N) z)$ with strictly increasing $\psi(u) = u/(2-u)$ on $[0,1)$. Sort the combined multiset of $n+s-2$ ratios $\{q/n\} \sqcup \{r/s\}$; an elementary floor-sum inequality shows its $i$-th element is at most $(i+2)/(n+s)$, yielding term-by-term dominance against the largest $n+s-2$ factors of $\Pker_{n+s}/c_{n+s}$. (Note this is direct sorted-ratio dominance, not Schur majorization.)
+
+\begin{proof}
+For any $N \ge 1$, $\prod_{q=1}^{N-1}(2N - q) = \frac{(2N-1)!}{N!} = \frac{1}{2}\binom{2N}{N} (N-1)!$, so dividing by $N^2(N-1)!$ gives $\Pker_N(0) = c_N = \frac{1}{2N^2}\binom{2N}{N} > 0$ and
+\[
+  \frac{\Pker_N(z)}{c_N} = \prod_{q=1}^{N-1} \left(1 + \frac{q}{2N-q}\, z\right) = \prod_{q=1}^{N-1} \bigl(1 + \psi(q/N)\, z\bigr), \qquad \psi(u) \coloneqq \frac{u}{2-u}.
+\]
+Let $u_0 \le u_1 \le \dots \le u_{n+s-3}$ be the sorted list of the multiset $\{q/n : 1 \le q \le n-1\} \sqcup \{r/s : 1 \le r \le s-1\}$, and let $v_i = (i+2)/(n+s)$ for $0 \le i \le n+s-3$. For any integer $0 \le i \le n+s-3$, the number of $q \in \{1, \dots, n-1\}$ with $q/n \le v_i$ is $\lfloor n(i+2)/(n+s) \rfloor$ (since $i+2 \le n+s-1$ implies $n(i+2) < n(n+s)$), and likewise for $s$. Because $\lfloor \alpha \rfloor + \lfloor \beta \rfloor \ge \alpha + \beta - 1$ for any real $\alpha, \beta$ (in fact, for integers $a, b$ with $a + b = M(i+2)$, writing $a = M q_1 + r_1$, $b = M q_2 + r_2$ gives $r_1 + r_2 \in \{0, M\}$, so $q_1 + q_2 \ge i + 1$), at least $i + 1$ elements of the sorted list are $\le v_i$. Therefore $u_i \le v_i$ for every $0 \le i \le n+s-3$. Since $0 \le u_i \le v_i < 1 < 2$ and $\psi'(u) = 2/(2-u)^2 > 0$, we have $0 \le \psi(u_i) \le \psi(v_i)$, whence coefficientwise
+\[
+  \frac{\Pker_n(z)}{c_n}\frac{\Pker_s(z)}{c_s}
+  = \prod_{i=0}^{n+s-3}\bigl(1 + \psi(u_i) z\bigr)
+  \le \prod_{i=0}^{n+s-3}\bigl(1 + \psi(v_i) z\bigr)
+  \le \bigl(1 + \psi\!\bigl(\tfrac{1}{n+s}\bigr) z\bigr)\prod_{i=0}^{n+s-3}\bigl(1 + \psi(v_i) z\bigr)
+  = \frac{\Pker_{n+s}(z)}{c_{n+s}},
+\]
+dropping the nonnegative extra term $\psi(\frac{1}{n+s}) z \prod_{i}(1 + \psi(v_i) z)$. Multiplying by $c_n c_s > 0$ gives the lemma.
+\end{proof}
+
+\begin{proposition}[Uniform Zone~1 positivity and top coordinate]\label{prop:zone1}
+For every $d \ge 165$ and every $0 \le m < d$ satisfying the ratio condition $p_{d,m-1} \le \frac{3}{2} p_{d,m}$ (with $p_{d,-1} \coloneqq 0$), we have $a_{d,d-1-m} = [z^m]\Rpoly_d(z) > 0$. Moreover, $a_{d,d-1} > 0$ for all $d \ge 3$.
+\end{proposition}
+
+\noindent\emph{Proof idea.}
+Since $\Pker_d$ has strictly negative real roots, its coefficients are log-concave; therefore $p_{d,m-1} \le t p_{d,m}$ cascades backward to $p_{d,m-k} \le t^k p_{d,m}$ for all $0 \le k \le m$. We define a cone of polynomial majorants (\texttt{DomPoly}) closed under multiplication by nonnegative polynomials $Q(z)$ (multiplying weights by $Q(t)$) and under convolution of $\Pker_a * \Pker_b$ (via Lemma~\ref{lem:conv-dom}). Splitting $(z-1)^k = P_k^+(z) - P_k^-(z)$ into its even- and odd-parity nonnegative parts controls the signed ODE~\eqref{eq:Rpoly-ode} via three scalar exponential recurrences with $t = 3/2$.
+
+\begin{proof}
+Fix $t = 3/2$. Call $P \in \Q[z]$ \emph{$(t, n)$-dominated by $w \ge 0$} if $P$ belongs to the smallest cone containing $\Pker_a$ with weight $c_a$ ($a \le n$), closed under addition, downward coefficient inequality, upward weight monotonicity, and multiplication $P \mapsto Q P$ by any $Q \ge 0$ with weight $Q(t) w$. By log-concavity of $\Pker_d$, any $(t, d)$-dominated $P$ with weight $w$ satisfies
+\[
+  [z^m]P \le \frac{w}{c_d}\, p_{d,m} \qquad \text{whenever } p_{d,m-1} \le t\, p_{d,m}.
+\]
+Crucially, by Lemma~\ref{lem:conv-dom}, multiplying a $(t, n_1)$-dominated polynomial (weight $w_1$) and a $(t, n_2)$-dominated polynomial (weight $w_2$) gives a $(t, n_1+n_2)$-dominated polynomial of weight $w_1 w_2$.
+
+In~\eqref{eq:Rpoly-ode}, extract the exact positive main term $\Pker_d(z)$ from $J_d(z)$ and split $(z-1)J_k(z)$ ($k = 1,2,3,4$ explicitly, e.g.\ $(z-1)J_4$ has negative part $(27 + 2z)/12$ after cancellation) plus divisor tails $h = 2$ and $h \ge 3$ ($n \ge 5$) into positive and negative parts $P^+ - P^-$. The scalar weights obey monotone exponential recurrences bounded via the fixed-point induction theorem \texttt{rigorous\_ch\_bound} (Proposition~\ref{prop:rigorous-ch} below) using normalized kernel envelope $\bar{c}_n = c_n / 4^n$, with $(t+1) = 5/2$ on the sum of parts and $(t-1) = 1/2$ on the signed difference. In \texttt{PermutahedraZoneOne.lean} (\texttt{zone1\_pos\_d\_ge\_165}), kernel-checked rational/dyadic tables verify that for all $d \ge 165$, the total negative majorant weight is strictly less than $c_d$, giving $[z^m]\Rpoly_d(z) > 0$. Setting $m = 0$ immediately gives $a_{d,d-1} > 0$ for all $d \ge 165$; the remaining cases $3 \le d \le 164$ are verified directly (\texttt{a\_coeff\_top\_pos\_le\_164}).
+\end{proof}
+
+% =====================================================================
+\section{Cauchy-Free Lower-Tail Positivity (\texorpdfstring{$d \ge 60$}{d >= 60})}\label{sec:lowertail}
+% =====================================================================
+
+We upgrade~\cite[Proposition~20]{deCastro2026} from $d \ge 2^{12} = 4096$ to $d \ge 60$ without complex contour integration (\texttt{PermutahedraLowerTailAndBook.lean}). Let $A_d(w) \coloneqq \sum_{j=0}^{d-1} a_{d,j} w^j$ and define the real exponential growth function
+\[
+  \Efun(y) \coloneqq \frac{(1+y)^{1+y}}{y^y} \qquad (y > 0).
+\]
+
+\begin{lemma}[Identity for $S_{d,r}(c)$ and real-variable Chernoff tail bound]\label{lem:chernoff}
+For all $d \ge 1$, $c \ne 1$, and $1 \le r \le d - 2$,
+\begin{equation}\label{eq:tail-identity}
+  A_d(c) = (1-c)^{d-1} \Fpoly_d\!\left(\frac{2c}{1-c}\right), \qquad
+  c^r S_{d,r}(c) = A_d(c) - \sum_{j=0}^{r-1} a_{d,j} c^j - a_{d,d-1} c^{d-1}.
+\end{equation}
+Moreover, for every $0 < w \le c$ and $1 \le r \le d$,
+\begin{equation}\label{eq:chernoff}
+  \sum_{j=0}^{r-1} |a_{d,j}|\, c^j \le \left(\frac{c}{w}\right)^{r-1} (1+w)^{d-1}\, \Fpoly_d\!\left(\frac{2w}{1+w}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding $(1-c)^{d-1} \sum_{q=0}^{d-1} C_{d,q} \bigl(\frac{2c}{1-c}\bigr)^q = \sum_{q=0}^{d-1} 2^q C_{d,q} c^q (1-c)^{d-1-q}$ by the binomial theorem and collecting $[c^j]$ recovers $a_{d,j}$ from~\eqref{eq:acoeff}, giving $A_d(c)$; subtracting $j < r$ and $j = d - 1$ gives~\eqref{eq:tail-identity}. For~\eqref{eq:chernoff}, nonnegativity of $C_{d,q}$ (Lemma~\ref{lem:harmonic}(ii)) yields $|a_{d,j}| \le \sum_{q=0}^j \binom{d-1-q}{j-q} 2^q C_{d,q}$. Since $c/w \ge 1$ and $j \le r - 1$, $c^j \le (c/w)^{r-1} w^j$. Extending the sum to $0 \le j \le d - 1$ and exchanging summation order gives $\sum_{q=0}^{d-1} 2^q C_{d,q} w^q (1+w)^{d-1-q} = (1+w)^{d-1} \Fpoly_d\bigl(\frac{2w}{1+w}\bigr)$.
+\end{proof}
+
+\begin{lemma}[Convexity binomial bounds~{\cite[\S7]{deCastro2026}}, integral-free]\label{lem:binom-E}
+For every $d \ge 1$ and $y > 0$, letting $\binom{(1+y)d-1}{d-1} = \prod_{q=1}^{d-1}\bigl(1 + \frac{dy}{q}\bigr)$,
+\[
+  \frac{\Efun(y)^d}{\exp\!\bigl(1 + \frac{1}{2dy}\bigr)\sqrt{d\, y(1+y)}}
+  \le \binom{(1+y)d-1}{d-1}
+  \le \frac{C_{\mathrm{up}}\, \Efun(y)^d}{\sqrt{d\, y(1+y)}},
+\]
+with explicit elementary constant derived from midpoint and trapezoid inequalities for the convex decreasing function $f(t) = \log\bigl(1 + \frac{dy}{t}\bigr)$ with antiderivative $G(t) = (t + dy)\log(t + dy) - t\log t$.
+\end{lemma}
+
+\begin{proof}
+Differentiating gives $f'(t) = -\frac{dy}{t(t+dy)} < 0$ and $f''(t) > 0$. By the mean-value theorem on each unit interval $[q, q+1]$ and $[q - \frac{1}{2}, q + \frac{1}{2}]$, $f(q) \le G(q + \frac{1}{2}) - G(q - \frac{1}{2})$ (midpoint upper bound) and $\frac{1}{2}(f(q) + f(q+1)) \ge G(q+1) - G(q)$ (trapezoid lower bound). Summing over $q = 1, \dots, d-1$ telescopes directly to $G(d) - G(1)$ (resp.\ $G(d - \frac{1}{2}) - G(\frac{1}{2})$); exponentiating extracts $\Efun(y)^d / \sqrt{d y(1+y)}$ with elementary remainder $\exp(1 + \frac{1}{2dy})$ on the lower side (\texttt{binom\_real\_ge\_E}).
+\end{proof}
+
+\begin{proposition}[Exponential fixed-point induction, \texttt{rigorous\_ch\_bound}]\label{prop:rigorous-ch}
+Let $v : \N \to \R_{\ge 0}$ satisfy $\sum_{k=1}^M v_k \le A$ for all $M$, $v_k k^{5/2} \le m_t$ for all $k \ge n_{\mathrm{ex}}/2$ ($n_{\mathrm{ex}} \ge 2$), and define $h_0 = 1$, $s h_s = \sum_{k=1}^s k v_k h_{s-k}$. Fix $1 \le k_1 \le n_{\mathrm{ex}}/2$, $\sum_{k=1}^{k_1} k v_k \le K_s$, $\sum_{k=k_1+1}^\infty k v_k \le K_r$, $e^A \le E_A$, $\sum_{t=1}^{k_1} h_t \ge H_{\mathrm{lo}}$. If $h_k k^{5/2} \le C_h$ holds for all $\lfloor n_{\mathrm{ex}}/2 \rfloor \le k \le n_{\mathrm{ex}}$, and
+\[
+  \varepsilon \coloneqq \frac{r_{5/2} K_s + \sqrt{32}\, K_r}{n_{\mathrm{ex}} + 1} < 1, \qquad
+  \frac{m_t \bigl(1 + r_{3/2} H_{\mathrm{lo}} + \sqrt{8}\,(E_A - 1 - H_{\mathrm{lo}})\bigr)}{1 - \varepsilon} \le C_h
+\]
+(where $r_\alpha = \bigl(\frac{n_{\mathrm{ex}}+1}{n_{\mathrm{ex}}+1-k_1}\bigr)^\alpha$), then $h_s \le C_h s^{-5/2}$ for \emph{all} $s \ge \lfloor n_{\mathrm{ex}}/2 \rfloor$.
+\end{proposition}
+
+\begin{proof}
+By strong induction on $s > n_{\mathrm{ex}}$, split $s h_s = \sum_{k=1}^{k_1} + \sum_{k=k_1+1}^{\lfloor s/2 \rfloor} + \sum_{k=\lfloor s/2 \rfloor + 1}^{s} k v_k h_{s-k}$. In the first two sums, $s - k \ge s/2 > n_{\mathrm{ex}}/2$ so $h_{s-k} \le C_h (s-k)^{-5/2}$ with $(s/(s-k))^{5/2} \le r_{5/2}$ (for $k \le k_1$) and $\le 2^{5/2} = \sqrt{32}$ (for $k \le s/2$), contributing at most $\varepsilon C_h s^{-3/2}$. In the third sum, $k > s/2$ gives $k v_k \le m_t k^{-3/2}$, weighted by $h_0 = 1$, $h_t$ for $1 \le t \le k_1$ (with $(s/(s-t))^{3/2} \le r_{3/2}$), and $h_t$ for $t > k_1$ (with $(s/(s-t))^{3/2} \le \sqrt{8}$ and $\sum_{t > k_1} h_t \le e^A - 1 - H_{\mathrm{lo}}$ since $\sum_{t \ge 0} h_t \le e^A$). Dividing by $s$ and multiplying by $s^{5/2}$ gives $s^{5/2} h_s \le \varepsilon C_h + (1 - \varepsilon) C_h = C_h$.
+\end{proof}
+
+\begin{proposition}[Cauchy-free lower tail for $d \ge 60$]\label{prop:lower-tail}
+For every $d \ge 60$ and $1 \le r \le \lfloor d/4 \rfloor$, both $S_{d,r}(1/4) > 0$ and $S_{d,r}(\cstar) > 0$.
+\end{proposition}
+
+\begin{proof}
+Let $c \in [c_{\mathrm{lo}}, c_{\mathrm{hi}}] \subset (0, 1)$, and set $y_{\mathrm{lo}} = \frac{2 c_{\mathrm{lo}}}{1 - c_{\mathrm{lo}}}$. By~\eqref{eq:tail-identity}, keeping only $k = d$ in the ODE~\eqref{eq:Fpoly-ode} and $h = 1$ in~\eqref{eq:Kpoly}, and noting $(1-x)^{d-1}\prod_{q=1}^{d-1}(1 + \frac{2dx}{q(1-x)}) = \prod_{q=1}^{d-1}(1 + x(\frac{2d}{q}-1))$ is increasing in $x \in (0,1)$, Lemma~\ref{lem:binom-E} gives $A_d(c) \ge D_{\mathrm{main}}$, where (for $d \ge 60$ and $2 d y_{\mathrm{lo}} \ge 80$, since $e < 2.719$ and $e^{1/80} \le 1.02$)
+\[
+  D_{\mathrm{main}} \coloneqq \frac{(1 - c_{\mathrm{lo}})^{d-1} E_{\mathrm{lo}}^d}{d^{5/2} \cdot 2.719 \cdot 1.02 \sqrt{y_{\mathrm{lo}}(1 + y_{\mathrm{lo}})}}, \qquad E_{\mathrm{lo}} \le \Efun(y_{\mathrm{lo}}).
+\]
+Choose $w = 1/20 \le c$, so $y_w = \frac{2w}{1+w} = \frac{2}{21}$. Pure-$\N$ dyadic verification ($2^{30}$ scale) inside Proposition~\ref{prop:rigorous-ch} establishes $\Fpoly_d(2/21) \le 70\, \Efun(2/21)^d d^{-5/2}$ for all $d \ge 30$, with $\Efun(2/21) < 1.383$. Inserting this into~\eqref{eq:chernoff} and using $4(r-1) \le d - 4$ gives
+\[
+  \left(\frac{\sum_{j=0}^{r-1} |a_{d,j}| c^j}{D_{\mathrm{main}}}\right)^4
+  \le \left(\frac{1}{20 c_{\mathrm{hi}}} \cdot \frac{1 - c_{\mathrm{lo}}}{21/20} \cdot 70 \cdot 2.719 \cdot 1.02\right)^4 y_{\mathrm{lo}}^2 (1 + y_{\mathrm{lo}})^2 \cdot \bigl(a\, b^4\bigr)^d,
+\]
+where $a = 20 c_{\mathrm{hi}}$ and $b = \frac{(21/20)\cdot 1.383}{(1 - c_{\mathrm{lo}}) E_{\mathrm{lo}}}$. We verify two explicit boxes:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item $c = 1/4$: $c_{\mathrm{lo}} = c_{\mathrm{hi}} = 1/4$, $y_{\mathrm{lo}} = 2/3$, $\Efun(2/3) > 3.07$; then $a b^4 < 0.792$.
+  \item $c = \cstar \in (4/15, 27/100)$: $c_{\mathrm{lo}} = 4/15$, $c_{\mathrm{hi}} = 27/100$, $y_{\mathrm{lo}} = 8/11$, $\Efun(8/11) > 3.24$; again $a b^4 < 0.792$.
+\end{itemize}
+In both cases the prefactor is $\le 780{,}000$, and exact integer arithmetic verifies $780{,}000 \cdot 792^{60} \cdot 100^4 \le 95^4 \cdot 1000^{60}$, so $\sum_{j=0}^{r-1} a_{d,j} c^j \le 0.95\, D_{\mathrm{main}}$ for all $d \ge 60$. Meanwhile the top term satisfies $|a_{d,d-1}| c^{d-1} \le 4^d c^{d-1} < 0.05\, D_{\mathrm{main}}$ for $d \ge 60$ (\texttt{lt\_tail2\_small}, since $4 c_{\mathrm{hi}} \le 1.08 < (1-c_{\mathrm{lo}}) E_{\mathrm{lo}} \ge 2.30$). By~\eqref{eq:tail-identity}, $c^r S_{d,r}(c) > 0$.
+\end{proof}
+
+% =====================================================================
+\section{Zone~2 Upper Coordinate Positivity (\texorpdfstring{$d \ge 230$}{d >= 230})}\label{sec:zonetwo}
+% =====================================================================
+
+We now upgrade~\cite[Proposition~24]{deCastro2026} from $d \ge 2^{62}$ to $d \ge 230$ (\texttt{PermutahedraZoneTwoBase.lean}, \texttt{Bounds.lean}, \texttt{Engine.lean}, \texttt{Sound.lean}, and \texttt{ZoneTwo.lean}). For $n \ge 1$ and $x > 0$, define the tilted independent Bernoulli random variable $X_{n,x} = \sum_{q=1}^{n-1} \mathrm{Ber}(p_{q}(n,x))$ with parameters
+\[
+  p_q(n,x) \coloneqq \frac{q x}{2n - q + q x} \qquad (1 \le q \le n-1),
+\]
+so that $\Pr(X_{n,x} = k) = p_{n,k} x^k / \Pker_n(x)$. For $x > 1$, the continuous limiting growth rate, normalized mean, and normalized variance are
+\begin{align*}
+  \lambda_\infty(x) &\coloneqq \exp\!\left(\frac{(x+1)\log(x+1) - 2\log 2}{x-1}\right), \\
+  \mu_\infty(x) &\coloneqq \frac{x}{x-1}\left(1 - \frac{2}{x-1}\log\frac{x+1}{2}\right), \\
+  v_\infty(x) &\coloneqq \frac{x}{(x-1)^3}\left(2(x+1)\log\frac{x+1}{2} - \frac{(x-1)(3x+1)}{x+1}\right).
+\end{align*}
+Notice that $v_\infty(x)$ is \emph{not} monotone on $[3/2, 31/2]$: it attains a unique interior maximum near $x \approx 3.00$ ($v_\infty \approx 0.20444$). Our formalization isolates this peak on $[2, 24/5]$ by splitting into $[2, 3]$, $(3, 25/8)$, and $[25/8, 24/5]$.
+
+\begin{lemma}[Mean, variance sandwich, and Darroch upper ratio bound]\label{lem:darroch}
+For all $n \ge 1$ and $x > 1$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+  \item $\mathbb{E}[X_{n,x}] \ge n \mu_\infty(x) - \frac{x}{x+1}$, and
+  \[
+    n v_\infty(x) - \tfrac{1}{4} \le \Var(X_{n,x}) \le n v_\infty(x) + \tfrac{1}{2}.
+  \]
+  \item (\emph{Two-sided Darroch mode bound~\cite{Darroch1964,Hoeffding1956,Pitman1997}}): For every $d \ge 230$ and $1 \le m \le d - 2 - \lfloor d/4 \rfloor$, the tilting ratio $x = p_{d,m-1}/p_{d,m}$ satisfies $x \le 31/2$. Moreover, at this $x$, $m$ maximizes $\Pr(X_{d,x} = k)$ over all $k \ge 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Write $p_q(n,x) = \varphi(q/n)$ with $\varphi(u) = \frac{ux}{2+(x-1)u}$, which is increasing on $[0,1]$ with $\varphi(0)=0$, $\varphi(1)=\frac{x}{x+1}$, and $\int_0^1 \varphi(u)\dd u = \mu_\infty(x)$; comparing the Riemann sum to the integral gives $\sum_{q=1}^{n-1}\varphi(q/n) \ge n\mu_\infty(x) - \varphi(1)$. Similarly $\psi(u) = \varphi(u)(1-\varphi(u))$ is unimodal on $[0,1]$ with range inside $[0, 1/4]$ and integral $v_\infty(x)$, so its total variation is at most $1/2$, giving $n v_\infty(x) - \frac{1}{4} \le \sum_{q=1}^{n-1}\psi(q/n) \le n v_\infty(x) + \frac{1}{2}$.
+
+(ii) By log-concavity of $\Pker_d$, $p_{d,m-1} = x p_{d,m}$ forces $p_{d,k} x^k \le p_{d,m} x^m$ for all $k$. By the two-variable affine perturbation argument of Hoeffding~\cite{Hoeffding1956} and Darroch~\cite[Theorem~4]{Darroch1964}, if $\mathbb{E}[X_{d,x_0}] \ge m$, then $p_{d,m-1}/p_{d,m} \le x_0$. At $x_0 = 31/2$, $\frac{x_0+1}{2} = \frac{33}{4}$, and Lemma~\ref{lem:primelogs} confirms $\mu_\infty(31/2) \ge 3/4$. For $d \ge 230$ and $m \le d - 2 - \lfloor d/4 \rfloor$, part~(i) gives $\mathbb{E}[X_{d,31/2}] \ge \frac{3}{4} d - \frac{31}{33} \ge m$, hence $x \le 31/2$.
+\end{proof}
+
+\begin{lemma}[Discrete bathtub peak lower bound]\label{lem:bathtub}
+Let $p_0, \dots, p_{n-1} \ge 0$ satisfy $\sum_{k=0}^{n-1} p_k = 1$ and $p_k \le M$ for all $k$, with mean $\mu = \sum k p_k$ and variance $V = \sum (k-\mu)^2 p_k$. Then
+\[
+  M^2 \ge \frac{1}{12\,(V + 1/12)}.
+\]
+In particular, if $\Var(X_{d,x}) \le d v_{\max}$ at $x = p_{d,m-1}/p_{d,m}$ and $12 c_{\mathrm{lo}}^2 \bigl(v_{\max} + \frac{1}{12d}\bigr) \le 1$, then $p_{d,m} x^m \ge \frac{c_{\mathrm{lo}}}{\sqrt{d}}\,\Pker_d(x)$.
+\end{lemma}
+
+\begin{proof}
+Define the unit-bin histogram density $f(t) = \sum_{k=0}^{n-1} p_k \mathbf{1}_{(k-1/2,\, k+1/2]}(t)$ and the flat density $g(t) = M \mathbf{1}_{(\mu - L,\, \mu + L]}(t)$ where $L = 1/(2M)$. Both are nonnegative with total integral $1$, and $0 \le f(t) \le M$ everywhere. Set $w(t) = (t - \mu)^2 - L^2$. On $(\mu - L, \mu + L]$ we have $w(t) \le 0$ and $f(t) - g(t) \le 0$; outside that interval we have $w(t) \ge 0$ and $f(t) - g(t) = f(t) \ge 0$. Hence $w(t)(f(t) - g(t)) \ge 0$ for every $t \in \R$. Integrating gives
+\[
+  0 \le \int_{\R} w(t) f(t)\dd t - \int_{\R} w(t) g(t)\dd t
+  = \left(V + \frac{1}{12} - L^2\right) - \left(\frac{1}{12 M^2} - L^2\right)
+  = V + \frac{1}{12} - \frac{1}{12 M^2},
+\]
+since $\int_{k-1/2}^{k+1/2} (t-\mu)^2\dd t = (k-\mu)^2 + \frac{1}{12}$ and $\int_{\mu-L}^{\mu+L} M(t-\mu)^2\dd t = \frac{2}{3} M L^3 = \frac{1}{12 M^2}$. Rearranging yields the inequality; taking $M = \Pr(X_{d,x} = m)$ (Lemma~\ref{lem:darroch}(ii)) gives the corollary.
+\end{proof}
+
+\begin{lemma}[Split characteristic-function peak upper bound on {$[-\pi,\pi]$}]\label{lem:split-cf}
+Let $S = \sum_{i=1}^r \mathrm{Ber}(p_i)$ be a sum of independent Bernoulli variables with variance $V = \sum_{i=1}^r p_i(1-p_i) > 0$. Setting $c_s \coloneqq 1 - \frac{(\pi/8)^2}{6} \approx 0.974298$, for every integer $k \ge 0$,
+\begin{equation}\label{eq:split-cf}
+  \Pr(S = k) \le \frac{1}{c_s \sqrt{2\pi V}} + \frac{3}{4} \exp\!\left(-\frac{2 - \sqrt{2}}{2}\, V\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This uses classical Fourier inversion on $[-\pi, \pi]$ (\texttt{split\_cf\_peak\_upper}). Let $\phi(u) = \prod_{i=1}^r (1 - p_i + p_i e^{iu})$. By orthogonality $\frac{1}{2\pi}\int_{-\pi}^{\pi} e^{i(m-k)u}\dd u = \mathbf{1}_{m=k}$, we have
+\[
+  \Pr(S = k) = \frac{1}{2\pi} \int_{-\pi}^{\pi} e^{-iku} \phi(u)\dd u \le \frac{1}{2\pi} \int_{-\pi}^{\pi} |\phi(u)|\dd u.
+\]
+For each $q \in [0,1]$ and $u \in \R$, $|1 - q + q e^{iu}|^2 = 1 - 4q(1-q)\sin^2(u/2) \le \exp(-4q(1-q)\sin^2(u/2))$, so $|\phi(u)| \le \exp(-2 V \sin^2(u/2))$. Split $[-\pi, \pi]$ at $u_{\mathrm{split}} = \pi/4$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Inner region $|u| \le \pi/4$:} Using $\sin v \ge v - v^3/6$ ($v \ge 0$) on $v = |u|/2 \le \pi/8$ gives $\sin(|u|/2) \ge c_s |u|/2$, hence $2\sin^2(u/2) \ge \frac{1}{2} c_s^2 u^2$. Extending the integral to $\R$ and evaluating the Gaussian integral yields
+  \[
+    \frac{1}{2\pi}\int_{-\pi/4}^{\pi/4} |\phi(u)|\dd u \le \frac{1}{2\pi}\int_{-\infty}^{\infty} e^{-\frac{1}{2} c_s^2 V u^2}\dd u = \frac{1}{c_s \sqrt{2\pi V}}.
+  \]
+  \item \emph{Outer region $\pi/4 \le |u| \le \pi$:} Here $|u|/2 \in [\pi/8, \pi/2]$, where $\sin$ is increasing, so $2\sin^2(u/2) \ge 2\sin^2(\pi/8) = 1 - \cos(\pi/4) = \frac{2-\sqrt{2}}{2}$. The outer region has measure $2 \cdot \frac{3\pi}{4} = \frac{3\pi}{2}$, giving $\frac{3\pi/2}{2\pi} = \frac{3}{4}$ times $\exp(-\frac{2-\sqrt{2}}{2} V)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Adaptive 8-interval Zone~2 certificate, $d \ge 230$]\label{prop:zone2}
+For every $d \ge 230$ and every $\lfloor d/4 \rfloor < j \le d - 2$, $a_{d,j} > 0$.
+\end{proposition}
+
+\begin{proof}
+Set $m = d - 1 - j$, so $1 \le m \le d - 2 - \lfloor d/4 \rfloor$, and let $x = p_{d,m-1}/p_{d,m} > 0$. If $x \le 3/2$, Proposition~\ref{prop:zone1} already yields $a_{d,j} > 0$ (since $230 \ge 165$). Otherwise, by Lemma~\ref{lem:darroch}(ii), $x \in (3/2, 31/2]$.
+
+We partition $[3/2, 31/2]$ into eight contiguous rational intervals $[x_a, x_b]$ (Table~\ref{tab:z2certs}). For $x \in [x_a, x_b]$, normalize~\eqref{eq:Rpoly-ode} by $\lambda_\infty(x)^{-d} x^m$. The main term from $J_d(z)$ is bounded below by the bathtub inequality (Lemma~\ref{lem:bathtub}) times the Euler--Maclaurin lower bound on $\Pker_d(x)/\lambda_\infty(x)^d$:
+\[
+  \frac{\Pker_d(x)}{\lambda_\infty(x)^d} \ge \frac{1 - c_{\mathrm{em}}(x_b, 230)}{\sqrt{4\pi(1+x_b)}\, d^{5/2}}, \qquad
+  c_{\mathrm{em}}(x, d) = \frac{1 + \frac{(x-1)^2}{2(x+1)} + \frac{(x-1)^2}{4d}}{12 d},
+\]
+yielding a main-term lower bound $c_{\mathrm{lo}} c_{\mathrm{Plo}} / d^3$. The remaining terms of~\eqref{eq:Rpoly-ode} are split into seven explicit error pieces (\texttt{zone2\_interval\_sound} in \texttt{PermutahedraZoneTwoSound.lean}):
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=0pt]
+  \item $k \in \{1,2,3\}$ explicit low-degree differences with $(z-1)J_k$ cancellation (\texttt{num\_r123});
+  \item small $k$ divisor/unimodality-boundary terms $4 \le k \le 60$ plus geometric tails (\texttt{num\_rbd});
+  \item large $k$ returning terms $d - s$ with $s \le 20$ and remainder $s > 20$ (\texttt{num\_ret});
+  \item $a_{s,1} < 0$ correction for $s \ge 7$ (\texttt{num\_ra1});
+  \item mid-range convolution terms bounded by Proposition~\ref{prop:rigorous-ch} + Lemma~\ref{lem:split-cf} (\texttt{num\_rmid});
+  \item high-$s$ convolution terms (\texttt{num\_shi}); and
+  \item the non-primitive divisor term $J_d - \Pker_d$ (\texttt{jm230}).
+\end{enumerate}
+Every piece uses the uniform normalized peak upper bound $c_{\mathrm{up}}(n_{\min}) / \sqrt{n}$ derived from Lemma~\ref{lem:split-cf} at thresholds $n_{\min} \in \{58, 86, 105, 115, 170\}$, together with the scalar fixed-point induction \texttt{rigorous\_ch\_bound} ($n_{\mathrm{ex}} = 60$, $k_1 = 20$, dyadic scale $2^{30}$). All $21$ verification gates of \texttt{checkZ2Cert} pass by kernel \texttt{rfl} on each of the eight records \texttt{z2Cert1}--\texttt{z2Cert8} (with analytic endpoint bounds discharged in Lean using Machin-type $\log$ enclosures, Taylor $\exp$ bounds, and the split of $v_\infty$ across $x \in \{3, 25/8\}$). Across all eight intervals, the total error-to-main ratio is strictly below $0.8604 < 1$, attaining its maximum at \texttt{z2Cert7} on $[269/20, 76/5]$ with exact rational ratio $5124059729756160 / 5956086958630831 \approx 0.860306$. Hence $[z^m]\Rpoly_d(z) = a_{d,j} > 0$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The eight adaptive rational \texttt{Z2Cert} intervals covering $[3/2, 31/2]$ for $d \ge 230$ (dyadic scale $2^{30}$, $21/21$ gates verified by Lean~4 \texttt{rfl} and independently re-verified in exact integer arithmetic by \texttt{verify/verify\_permutahedra\_certs.py}).}
+\label{tab:z2certs}
+\footnotesize
+\begin{tabular}{@{}ccccr@{}}
+\toprule
+Certificate & Interval $[x_a, x_b]$ & Gates & Approx.\ ratio & Exact rational ratio ($< 0.8604 < 1$) \\
+\midrule
+\texttt{z2Cert1} & $[3/2,\; 31/20]$ & $21/21$ & $0.168880$ & $5652904958492672 / 33472885252730319$ \\
+\texttt{z2Cert2} & $[31/20,\; 2]$ & $21/21$ & $0.178120$ & $10751082678452224 / 60358550682963285$ \\
+\texttt{z2Cert3} & $[2,\; 24/5]$ & $21/21$ & $0.337856$ & $28349476024352768 / 83910020009676471$ \\
+\texttt{z2Cert4} & $[24/5,\; 8]$ & $21/21$ & $0.525901$ & $18361093638324224 / 34913622037797975$ \\
+\texttt{z2Cert5} & $[8,\; 11]$ & $21/21$ & $0.680489$ & $5416386209775616 / 7959553202949439$ \\
+\texttt{z2Cert6} & $[11,\; 269/20]$ & $21/21$ & $0.787170$ & $47910193756897280 / 60863848344449293$ \\
+\textbf{\texttt{z2Cert7}} & $\mathbf{[269/20,\; 76/5]}$ & $\mathbf{21/21}$ & $\mathbf{0.860306}$ & $\mathbf{5124059729756160 / 5956086958630831}$ \\
+\texttt{z2Cert8} & $[76/5,\; 31/2]$ & $21/21$ & $0.725061$ & $7302396275326976 / 10071428920794019$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Self-Contained Finite Certificate (\texorpdfstring{$4 \le d \le 229$}{4 <= d <= 229}) and Proof of Theorem~\texorpdfstring{\ref{thm:main1}}{1.2}}\label{sec:finite}
+% =====================================================================
+
+To close the remaining range $4 \le d \le 229$ without relying on any external CSV dataset, substitute $w = t/4$ into $A_d(w) = \sum_{j=0}^{d-1} a_{d,j} w^j$ and apply~\eqref{eq:Fpoly-ode} to obtain the \emph{tilted ODE} (\texttt{Atilde\_ode})
+\[
+  d\, A_d(t/4) = d\, \widetilde{J}_d(t/4) + \bigl(1 - \tfrac{t}{4}\bigr) \sum_{k=1}^{d-1} \bigl(k\, \widetilde{J}_k(t/4)\bigr) A_{d-k}(t/4),
+\]
+where $k\,\widetilde{J}_k(t/4) = \sum_{h \mid k} \frac{\varphi(h)}{k} (1 - \frac{t}{4})^{k - k/h} \prod_{q=1}^{k/h-1}\bigl(1 + \frac{2(k/h)-q}{4q}\, t\bigr)$. In the tilted coordinates $\tilde{a}_{d,j} = 4^{-j} a_{d,j}$, the required condition $4 a_{d,1} + a_{d,2} > 0$ becomes simply $\tilde{a}_{d,1} + \tilde{a}_{d,2} > 0$ (since $a_{d,1}/4 + a_{d,2}/16 = (4a_{d,1} + a_{d,2})/16$).
+
+\begin{proposition}[SWAR kernel certificate for $4 \le d \le 229$]\label{prop:finite}
+For every $4 \le d \le 229$, $a_{d,j} > 0$ for all $0 \le j < d$ with $j \ne 1$, and $4 a_{d,1} + a_{d,2} > 0$.
+\end{proposition}
+
+\begin{proof}
+We implement a zero-Mathlib, strictly structurally recursive, pure-$\N$ verifier \texttt{runSWAR} (\texttt{PermutahedraFiniteCertCore.lean}) tracking sound dyadic lower and upper enclosures of $\tilde{a}_{d,j}$ at scale $2^{36}$, packed into fixed $416$-bit slots (SWAR) with explicit per-row no-carry bitmask guards checked at runtime, reciprocal parallel division (\texttt{RBITS = 40}), even/odd bitmask extraction of $(1 - t/4)^e$, a balanced 8-level 2D generator tree, and CDQ divide-and-conquer bivariate Kronecker convolution exploiting Lean's native GMP integer arithmetic. A single cached kernel theorem \texttt{cert\_swar\_d229 : runSWAR 229 8 230 = true := rfl} (\texttt{PermutahedraFiniteCertRun.lean}, depending solely on \texttt{propext}) evaluates all $\sum_{d=1}^{229} d = 26{,}335$ tilted coordinates across $1 \le d \le 229$ (of which $\sum_{d=4}^{229} d = 26{,}329$ lie in $4 \le d \le 229$). Full arithmetic, leaf-step, and CDQ soundness (\texttt{runSWAR\_sound}) yields the proposition. Independently, \texttt{verify/verify\_permutahedra\_certs.py} confirms the exact same inequalities via the exact arbitrary-precision integer ODE for $\alpha_{d,j} = d!\, a_{d,j}$ with zero rounding error.
+\end{proof}
+
+\begin{remark}[Lean kernel reduction detail]\label{rem:swar-forcing}
+To avoid call-by-name thunk retention in Lean~4's WHNF reducer without introducing any \texttt{unsafe} code or compiler override, \texttt{runSWAR} uses purely syntactic single-branch forcing (\texttt{match Nat.add x 1 with | x' + 1 => ...}), which is definitionally transparent to the kernel.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main1}]
+First verify part~(c): let $d \ge 4$ and $1 \le r \le d - 2$. Note $1/4 \le \cstar = 2 - \sqrt{3}$ since $(7/4)^2 = 49/16 > 3$.
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Case $4 \le d \le 229$:} By Proposition~\ref{prop:finite}, $a_{d,j} > 0$ for all $j \ne 1$ and $4 a_{d,1} + a_{d,2} > 0$. For $r \ge 2$, every term of $S_{d,r}(c)$ is strictly positive for any $c > 0$. For $r = 1$ and any $c \ge 1/4$, the first two terms give $a_{d,1} + c a_{d,2} \ge a_{d,1} + \frac{1}{4} a_{d,2} > 0$ (since $a_{d,2} > 0$), and the remaining terms ($3 \le j \le d-2$) are nonnegative.
+  \item \emph{Case $d \ge 230$ and $1 \le r \le \lfloor d/4 \rfloor$:} Proposition~\ref{prop:lower-tail} (valid for all $d \ge 60$) gives $S_{d,r}(1/4) > 0$ and $S_{d,r}(\cstar) > 0$ directly. (We prove both separately because negative coordinates prevent blind monotonicity in $c$.)
+  \item \emph{Case $d \ge 230$ and $\lfloor d/4 \rfloor < r \le d - 2$:} Proposition~\ref{prop:zone2} gives $a_{d,j} > 0$ for every $j \in [r, d-2]$, hence $S_{d,r}(c) > 0$ for all $c > 0$.
+\end{itemize}
+Now apply Proposition~\ref{prop:interlace-ulc}(ii) with $c = 1/4$ (using $a_{d,d-1} > 0$ from Proposition~\ref{prop:zone1}) to obtain part~(b) for all $d \ge 4$ (and real/complex root negativity for $d \ge 4$, since a degree-$(d-1)$ polynomial over $\R$ with $d - 1$ distinct negative real roots has no other complex roots). At $d = 3$, $H_3(t) = 1 + 2t + t^2 = (t+1)^2$ has unique complex zero $w = -1$ (repeated, so not simple), completing parts~(a) and~(b). Part~(d) follows from Proposition~\ref{prop:interlace-ulc}(iii) for $d \ge 4$, and directly for $H_1(t) = 1$, $H_2(t) = 1$, and $H_3(t) = 1 + 2t + t^2$.
+\end{proof}
+
+% =====================================================================
+\section{Formal Verification, Open Boundaries, and AI Disclosure}\label{sec:verification}
+% =====================================================================
+
+\subsection{Lean~4.36.0 + Mathlib4 Library and Human-Auditable Specification}
+
+The standalone Lean~4.36.0 formalization in namespace \texttt{Permutahedra132213} (pinned Mathlib4 \texttt{v4.36.0}, commit \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}) comprises $22$ strictly acyclic modules ($30{,}669$ lines, $935$ source theorems) plus a $28$-line thin barrel \texttt{Permutahedra132213.lean} ($30{,}697$ lines total), compiling with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero non-module-system warnings (the $8$ files importing \texttt{Mathlib.*} emit only Lean~4.36.0's standard \texttt{module}-system import advisory). Every model definition, \texttt{ASVMTheorem11Hypothesis}, and all five headline propositions are isolated in the \textbf{proof-free $539$-line module} \texttt{Permutahedra132213/\allowbreak Permutahedra132213Statement.lean} (15 Mathlib-only imports, zero local imports, zero proofs), mapped one-to-one to~\cite{deCastro2026} alongside a three-column boundary table and machine-checked specification sanity suite (\texttt{scripts/specification\_checks.lean}, including bounding-box completeness for \texttt{fullPermutahedronLatticePts}) in \texttt{REVIEW\_GUIDE.md}.
+
+The fail-closed audit script \texttt{scripts/check\_axioms.lean} locks compile-time definitional equality against \texttt{Permutahedra132213Statement.lean} and runs a four-part audit:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Tier~0 (zero axioms \texttt{[]}):} certificate data records \texttt{z2Cert1}--\texttt{z2Cert8}.
+  \item \textbf{Tier~1 (strictly \texttt{[propext]}, zero \texttt{Classical.choice}/\texttt{Quot.sound}):} \texttt{runSWAR}, \texttt{cert\_\allowbreak swar\_\allowbreak d15}, \texttt{cert\_\allowbreak swar\_\allowbreak d229}, \texttt{checkA1A3Cert}, \texttt{checkA1A3Cert\_\allowbreak true}, \texttt{checkPhiCert}, \texttt{checkPhiCert\_\allowbreak true}, and \texttt{dyPowFast} (computable definitions checked via \texttt{!Lean.isNoncomputable} and \texttt{!info.isUnsafe}).
+  \item \textbf{Tier~2 (standard axioms \texttt{[propext, Classical.choice, Quot.sound]}):} \texttt{checkZ2Cert} and \texttt{z2Cert1\_\allowbreak ok}--\texttt{z2Cert8\_\allowbreak ok} (using well-founded recursion inside \texttt{dyPowSqCe}), all $6$ master theorems in \texttt{Master.lean}, and principal theorems covering the remaining $19$ proof modules (\texttt{FiniteCertCore} and \texttt{FiniteCertRun} are checked directly in Tier~1, completing all $21$ proof modules across Tiers~1--2).
+  \item \textbf{Tier~3 (compiler-override and \texttt{unsafe} source guard):} rejects any \texttt{unsafe}, \texttt{implemented\_\allowbreak by}, \texttt{csimp}, or \texttt{extern} attribute across all $23$ exported \texttt{.lean} files after comment and string stripping.
+\end{itemize}
+GitHub Actions CI (\texttt{.github/\allowbreak workflows/\allowbreak verify.yml}, \texttt{timeout-minutes: 90}) builds all $22$ modules strictly serially in a single process (giving dedicated headroom to \texttt{Permutahedra\allowbreak FiniteCertRun.lean}), runs \texttt{check\_\allowbreak axioms.lean} and \texttt{specification\_\allowbreak checks.lean}, and replays all $22$ declaration modules sequentially via \texttt{lake env leanchecker -v}. Scoped heartbeat or recursion-depth \texttt{set\_\allowbreak option} budgets appear in exactly four modules (\texttt{Permutahedra\allowbreak FiniteCertRun.lean}, \texttt{Permutahedra\allowbreak Single\allowbreak Repair\allowbreak Disproof.lean}, \texttt{Permutahedra\allowbreak Single\allowbreak Repair\allowbreak Tails.lean}, and \texttt{Permutahedra\allowbreak ZoneOne.lean}); three finite-certificate soundness files (\texttt{Sound}, \texttt{Main}, \texttt{CDQ}) set only \texttt{exponentiation.\allowbreak threshold 512} for literal powers $2^{340}$--$2^{416}$; \texttt{Master.lean} and \texttt{Permutahedra132213\allowbreak Statement.lean} carry none.
+
+\subsection{Exact Python Verification Suite}
+
+The standalone script \texttt{verify/\allowbreak verify\_\allowbreak permutahedra\_\allowbreak certs.py} and test suite \texttt{verify/\allowbreak test\_\allowbreak verify.py} use \textbf{pure Python~3.10+ standard library modules only} (\texttt{decimal}, \texttt{fractions}, \texttt{itertools}, \texttt{json}, \texttt{math}, \texttt{operator}, \texttt{pathlib}, \texttt{re}, \texttt{sys}, \texttt{time}; zero third-party runtime dependencies, \texttt{max\_abs\_\allowbreak error = 0}; \texttt{pytest} is required only as the test runner). They verify Theorem~3 ($H_1, H_2$), Table~1 ($H_3, \dots, H_6$), Lemma~12 ($d \le 6$), $13$ direct lattice counts, $14$ ASVM spot checks ($12$ with non-unit $\gcd \in \{2,3,4\}$ and $2$ with $\gcd = 1$, \cite[eq.~(12)]{deCastro2026}), $1{,}470$ exact \texttt{Fraction} instances of Lemma~\ref{lem:conv-dom} ($1 \le n \le s \le 14$), all eight \texttt{Z2Cert} records ($21/21$ gates, $60$-digit \texttt{Decimal} analytic cross-checks), the full exact integer ODE for $\alpha_{d,j}$ on $4 \le d \le 229$, and the $2^{128}$-scale outward-rounded $j = 3$ transition through $d = 1216$.
+
+\subsection{Preserved Open Boundaries}
+
+The following natural problems remain open and are not claimed here:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item Formalizing the even-dilation branch of Ardila--Supina--Vindas-Mel\'endez~\cite[Theorem~1.1]{ASVM2020} from first principles in Mathlib to eliminate \texttt{ASVMTheorem11Hypothesis}.
+  \item Independently formalizing~\cite[Proposition~9]{deCastro2026} (discriminant Newton polytope~\cite{GKZ1990}) and~\cite[Proposition~11, Theorem~2]{deCastro2026} (strong tournament score sequences / Rehberg's conjecture~\cite{Rehberg2025}).
+  \item Determining the exact first sign-change dimensions $d_{2k+1}$ for odd coordinates $j = 2k+1 \ge 5$ (beyond $d_1 = 7$ and $d_3 = 1215$; floating-point exploration indicates $a_{d,5} > 0$ for $d \le 60{,}000$).
+  \item Davis and Sagan's Question~3.13~\cite{DavisSagan2018} for other pattern sets $\Pi \ne \{132, 213\}$.
+\end{enumerate}
+
+\subsection{AI-Assistance and Methodology Disclosure}
+
+In the spirit of full scientific transparency, proof exploration, exact rational/symbolic Python verification coding, Lean~4.36.0 formalization, and manuscript drafting were predominantly AI-assisted using Google Antigravity under the author's direction. The human author directed problem selection, soundness constraints, line-by-line auditing of the formal definitions in \texttt{Permutahedra132213Statement.lean} against the rendered PDF of~\cite{deCastro2026}, prior-art attribution, and open-boundary preservation. Every logical derivation is independently checked by the Lean~4.36.0 kernel; nonetheless, confirming that formal definitions faithfully match mathematical intent remains a human responsibility, and the author welcomes scrutiny and corrections.
+
+\begin{thebibliography}{99}
+
+\bibitem{ASVM2020}
+F.~Ardila, M.~Supina, and A.~R. Vindas-Mel\'endez,
+\emph{The equivariant Ehrhart theory of the permutahedron},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{148} (2020), no.~12, 5091--5107,
+\href{https://doi.org/10.1090/proc/15113}{doi:10.1090/proc/15113}.
+
+\bibitem{BJM2019}
+M.~Beck, K.~Jochemko, and E.~McCullough,
+\emph{$h^*$-polynomials of zonotopes},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{371} (2019), no.~3, 2021--2042,
+\href{https://doi.org/10.1090/tran/7384}{doi:10.1090/tran/7384}.
+
+\bibitem{BRS2025}
+A.~E. Black, S.~Rehberg, and R.~Sanyal,
+\emph{Poset permutahedra},
+S\'em.\ Lothar.\ Combin.\ \textbf{93B} (2025), Article~40, 12~pp.
+
+\bibitem{BrentiWelker2008}
+F.~Brenti and V.~Welker,
+\emph{$f$-vectors of barycentric subdivisions},
+Math.\ Z.\ \textbf{259} (2008), 849--865,
+\href{https://doi.org/10.1007/s00209-007-0251-z}{doi:10.1007/s00209-007-0251-z}.
+
+\bibitem{ChudnovskySeymour2007}
+M.~Chudnovsky and P.~Seymour,
+\emph{The roots of the independence polynomial of a clawfree graph},
+J.\ Combin.\ Theory Ser.\ B \textbf{97} (2007), no.~3, 350--357,
+\href{https://doi.org/10.1016/j.jctb.2006.06.001}{doi:10.1016/j.jctb.2006.06.001}.
+
+\bibitem{Darroch1964}
+J.~N. Darroch,
+\emph{On the distribution of the number of successes in independent trials},
+Ann.\ Math.\ Statist.\ \textbf{35} (1964), 1317--1321,
+\href{https://doi.org/10.1214/aoms/1177703287}{doi:10.1214/aoms/1177703287}.
+
+\bibitem{DavisSagan2018}
+R.~Davis and B.~Sagan,
+\emph{Pattern-avoiding polytopes},
+European J.\ Combin.\ \textbf{74} (2018), 48--84,
+\href{https://doi.org/10.1016/j.ejc.2018.07.006}{doi:10.1016/j.ejc.2018.07.006}.
+
+\bibitem{deCastro2026}
+P.~M.~M. de~Castro,
+\emph{On the real-rootedness of Ehrhart $h^*$-polynomials of $(132,213)$-avoiding permutahedra},
+preprint, \texttt{arXiv:2609.06096v2}, October 2026 (v1: September 5, 2026; v2: October 29, 2026),
+\href{https://doi.org/10.48550/arXiv.2609.06096}{doi:10.48550/arXiv.2609.06096}.
+
+\bibitem{FerroniHigashitani2024}
+L.~Ferroni and A.~Higashitani,
+\emph{Examples and counterexamples in Ehrhart theory},
+EMS Surv.\ Math.\ Sci.\ (2024),
+\href{https://doi.org/10.4171/EMSS/86}{doi:10.4171/EMSS/86}.
+
+\bibitem{GKZ1990}
+I.~M. Gelfand, M.~M. Kapranov, and A.~V. Zelevinsky,
+\emph{Newton polytopes of the classical resultant and discriminant},
+Adv.\ Math.\ \textbf{84} (1990), no.~2, 237--254,
+\href{https://doi.org/10.1016/0001-8708(90)90047-Q}{doi:10.1016/0001-8708(90)90047-Q}.
+
+\bibitem{GKZ1994}
+I.~M. Gelfand, M.~M. Kapranov, and A.~V. Zelevinsky,
+\emph{Discriminants, Resultants, and Multidimensional Determinants},
+Birkh\"auser, Boston, 1994,
+\href{https://doi.org/10.1007/978-0-8176-4771-1}{doi:10.1007/978-0-8176-4771-1}.
+
+\bibitem{Hoeffding1956}
+W.~Hoeffding,
+\emph{On the distribution of the number of successes in independent trials},
+Ann.\ Math.\ Statist.\ \textbf{27} (1956), 713--721,
+\href{https://doi.org/10.1214/aoms/1177728178}{doi:10.1214/aoms/1177728178}.
+
+\bibitem{NPT2011}
+E.~Nevo, T.~K. Petersen, and B.~E. Tenner,
+\emph{The $\gamma$-vector of a barycentric subdivision},
+J.\ Combin.\ Theory Ser.\ A \textbf{118} (2011), 1364--1380,
+\href{https://doi.org/10.1016/j.jcta.2011.01.001}{doi:10.1016/j.jcta.2011.01.001}.
+
+\bibitem{Orevkov1999}
+S.~Yu. Orevkov,
+\emph{The volume of the Newton polytope of a discriminant},
+Russian Math.\ Surveys \textbf{54} (1999), no.~5, 1033--1034,
+\href{https://doi.org/10.1070/RM1999v054n05ABEH000213}{doi:10.1070/RM1999v054n05ABEH000213}.
+
+\bibitem{Pitman1997}
+J.~Pitman,
+\emph{Probabilistic bounds on the coefficients of polynomials with only real zeros},
+J.\ Combin.\ Theory Ser.\ A \textbf{77} (1997), 279--303,
+\href{https://doi.org/10.1006/jcta.1997.2747}{doi:10.1006/jcta.1997.2747}.
+
+\bibitem{Rehberg2025}
+S.~Rehberg,
+\emph{Extensions of Ehrhart theory and applications to combinatorial structures},
+Ph.D.\ thesis, Freie Universit\"at Berlin, 2025.
+
+\bibitem{Robbins1955}
+H.~Robbins,
+\emph{A remark on Stirling's formula},
+Amer.\ Math.\ Monthly \textbf{62} (1955), no.~1, 26--29,
+\href{https://doi.org/10.2307/2308012}{doi:10.2307/2308012}.
+
+\bibitem{SavageVisontai2015}
+C.~D. Savage and M.~Visontai,
+\emph{The $s$-Eulerian polynomials have only real roots},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{367} (2015), no.~2, 1441--1466,
+\href{https://doi.org/10.1090/S0002-9947-2014-06256-9}{doi:10.1090/S0002-9947-2014-06256-9}.
+
+\bibitem{Tamayo2017}
+D.~Tamayo~Jim\'enez,
+\emph{Pattern avoiding subpolytopes of the permutahedron},
+undergraduate thesis, Universidad de los Andes, 2017.
+
+\end{thebibliography}
+
+\end{document}

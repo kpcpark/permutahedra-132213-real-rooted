@@ -1,0 +1,3 @@
+# Runtime dependencies for verify/verify_permutahedra_certs.py: NONE (Python 3.10+ standard library only).
+# Optional test runner used to execute verify/test_verify.py:
+pytest>=7.0

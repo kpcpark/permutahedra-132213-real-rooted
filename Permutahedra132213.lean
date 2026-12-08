@@ -1,0 +1,28 @@
+import Permutahedra132213.Permutahedra132213Statement
+import Permutahedra132213.PermutahedraFiniteCertCore
+import Permutahedra132213.PermutahedraFiniteCertRun
+import Permutahedra132213.PermutahedraFiniteCert
+import Permutahedra132213.PermutahedraFiniteCertSound
+import Permutahedra132213.PermutahedraFiniteCertMain
+import Permutahedra132213.PermutahedraFiniteCertCDQ
+import Permutahedra132213.PermutahedraGeometryBridge
+import Permutahedra132213.PermutahedraASVMBridge
+import Permutahedra132213.PermutahedraRepairCone
+import Permutahedra132213.PermutahedraBookBase
+import Permutahedra132213.PermutahedraLowerTailAndBook
+import Permutahedra132213.PermutahedraZoneOne
+import Permutahedra132213.PermutahedraSingleRepairBase
+import Permutahedra132213.PermutahedraSingleRepairTails
+import Permutahedra132213.PermutahedraSingleRepairDisproof
+import Permutahedra132213.PermutahedraZoneTwoBase
+import Permutahedra132213.PermutahedraZoneTwoBounds
+import Permutahedra132213.PermutahedraZoneTwoEngine
+import Permutahedra132213.PermutahedraZoneTwoSound
+import Permutahedra132213.PermutahedraZoneTwo
+import Permutahedra132213.Master
+
+/-!
+Thin library barrel re-exporting all 22 strictly acyclic Lean 4.36.0 modules of
+`Permutahedra132213` (unconditional resolution of Conjecture 26 and disproof of the
+Section 10 single-repair route in Pedro M. M. de Castro, `arXiv:2609.06096v2`).
+-/

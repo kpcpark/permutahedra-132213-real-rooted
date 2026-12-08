@@ -1,0 +1,164 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, proof-free specification, exact Python verifier, or manuscript, please cite it using these metadata."
+type: software
+title: "Unconditional Real-Rootedness, Simplicity, Strict Interlacing, and Disproof of the Single-Repair Route for Ehrhart h*-Polynomials of (132, 213)-Avoiding Permutahedra"
+version: "1.0.0"
+date-released: "2026-12-08"
+authors:
+  - family-names: "Lee"
+    given-names: "Yoon-Jong"
+    affiliation: "Independent Researcher"
+    email: "kpclee22@gmail.com"
+license: MIT
+doi: "10.5281/zenodo.24960701"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24960701"
+    description: "Zenodo archival Version DOI (v1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.24960700"
+    description: "Zenodo Concept DOI (always resolves to latest version)"
+repository-code: "https://github.com/kpcpark/permutahedra-132213-real-rooted"
+url: "https://doi.org/10.5281/zenodo.24960700"
+keywords:
+  - Ehrhart theory
+  - h*-polynomial
+  - pattern-avoiding permutahedra
+  - real-rooted polynomials
+  - refined Eulerian polynomials
+  - strict interlacing
+  - ultra-log-concavity
+  - repair cone
+  - Poisson-binomial distribution
+  - Lean 4
+  - Mathlib4
+references:
+  - type: article
+    title: "On the real-rootedness of Ehrhart h*-polynomials of (132,213)-avoiding permutahedra"
+    authors:
+      - family-names: "de Castro"
+        given-names: "Pedro M. M."
+        orcid: "https://orcid.org/0000-0002-9470-7458"
+    year: 2026
+    doi: "10.48550/arXiv.2609.06096"
+    identifiers:
+      - type: other
+        value: "arXiv:2609.06096v2"
+    url: "https://arxiv.org/abs/2609.06096"
+  - type: article
+    title: "The equivariant Ehrhart theory of the permutahedron"
+    authors:
+      - family-names: "Ardila"
+        given-names: "Federico"
+      - family-names: "Supina"
+        given-names: "Mariel"
+      - family-names: "Vindas-Meléndez"
+        given-names: "Andrés R."
+    journal: "Proceedings of the American Mathematical Society"
+    volume: 148
+    issue: 12
+    start: 5091
+    end: 5107
+    year: 2020
+    doi: "10.1090/proc/15113"
+  - type: article
+    title: "Pattern-avoiding polytopes"
+    authors:
+      - family-names: "Davis"
+        given-names: "Robert"
+      - family-names: "Sagan"
+        given-names: "Bruce"
+    journal: "European Journal of Combinatorics"
+    volume: 74
+    start: 48
+    end: 84
+    year: 2018
+    doi: "10.1016/j.ejc.2018.07.006"
+  - type: article
+    title: "The gamma-vector of a barycentric subdivision"
+    authors:
+      - family-names: "Nevo"
+        given-names: "Eran"
+      - family-names: "Petersen"
+        given-names: "T. Kyle"
+      - family-names: "Tenner"
+        given-names: "Bridget Eileen"
+    journal: "Journal of Combinatorial Theory, Series A"
+    volume: 118
+    start: 1364
+    end: 1380
+    year: 2011
+    doi: "10.1016/j.jcta.2011.01.001"
+  - type: article
+    title: "On the distribution of the number of successes in independent trials"
+    authors:
+      - family-names: "Darroch"
+        given-names: "J. N."
+    journal: "Annals of Mathematical Statistics"
+    volume: 35
+    start: 1317
+    end: 1321
+    year: 1964
+    doi: "10.1214/aoms/1177703287"
+  - type: article
+    title: "On the distribution of the number of successes in independent trials"
+    authors:
+      - family-names: "Hoeffding"
+        given-names: "Wassily"
+    journal: "Annals of Mathematical Statistics"
+    volume: 27
+    start: 713
+    end: 721
+    year: 1956
+    doi: "10.1214/aoms/1177728178"
+  - type: article
+    title: "Probabilistic bounds on the coefficients of polynomials with only real zeros"
+    authors:
+      - family-names: "Pitman"
+        given-names: "Jim"
+    journal: "Journal of Combinatorial Theory, Series A"
+    volume: 77
+    start: 279
+    end: 303
+    year: 1997
+    doi: "10.1006/jcta.1997.2747"
+  - type: article
+    title: "A remark on Stirling's formula"
+    authors:
+      - family-names: "Robbins"
+        given-names: "Herbert"
+    journal: "American Mathematical Monthly"
+    volume: 62
+    issue: 1
+    start: 26
+    end: 29
+    year: 1955
+    doi: "10.2307/2308012"
+  - type: article
+    title: "The roots of the independence polynomial of a clawfree graph"
+    authors:
+      - family-names: "Chudnovsky"
+        given-names: "Maria"
+      - family-names: "Seymour"
+        given-names: "Paul"
+    journal: "Journal of Combinatorial Theory, Series B"
+    volume: 97
+    issue: 3
+    start: 350
+    end: 357
+    year: 2007
+    doi: "10.1016/j.jctb.2006.06.001"
+  - type: article
+    title: "The s-Eulerian polynomials have only real roots"
+    authors:
+      - family-names: "Savage"
+        given-names: "Carla D."
+      - family-names: "Visontai"
+        given-names: "Mirkó"
+    journal: "Transactions of the American Mathematical Society"
+    volume: 367
+    issue: 2
+    start: 1441
+    end: 1466
+    year: 2015
+    doi: "10.1090/S0002-9947-2014-06256-9"
