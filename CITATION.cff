@@ -2,19 +2,23 @@ cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, proof-free specification, exact Python verifier, or manuscript, please cite it using these metadata."
 type: software
 title: "Unconditional Real-Rootedness, Simplicity, Strict Interlacing, and Disproof of the Single-Repair Route for Ehrhart h*-Polynomials of (132, 213)-Avoiding Permutahedra"
-version: "1.0.0"
-date-released: "2026-12-08"
+version: "1.0.1"
+date-released: "2026-12-09"
 authors:
   - family-names: "Lee"
     given-names: "Yoon-Jong"
     affiliation: "Independent Researcher"
     email: "kpclee22@gmail.com"
+    orcid: "https://orcid.org/0009-0003-8085-8815"
 license: MIT
-doi: "10.5281/zenodo.24960701"
+doi: "10.5281/zenodo.24989964"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.24989964"
+    description: "Zenodo archival Version DOI (v1.0.1)"
+  - type: doi
     value: "10.5281/zenodo.24960701"
-    description: "Zenodo archival Version DOI (v1.0.0)"
+    description: "Prior Zenodo Version DOI (v1.0.0)"
   - type: doi
     value: "10.5281/zenodo.24960700"
     description: "Zenodo Concept DOI (always resolves to latest version)"

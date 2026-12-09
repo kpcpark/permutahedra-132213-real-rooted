@@ -16,7 +16,7 @@ Formally verified in **Lean 4.36.0 + Mathlib4** (`30,669` acyclic lines across `
 
 - **Repository:** [`kpcpark/permutahedra-132213-real-rooted`](https://github.com/kpcpark/permutahedra-132213-real-rooted)
 - **Zenodo Archive (Concept DOI — all versions):** [`10.5281/zenodo.24960700`](https://doi.org/10.5281/zenodo.24960700)
-- **Zenodo Version DOI (`v1.0.0`):** [`10.5281/zenodo.24960701`](https://doi.org/10.5281/zenodo.24960701)
+- **Zenodo Version DOI (`v1.0.1`, latest — prose-only erratum):** [`10.5281/zenodo.24989964`](https://doi.org/10.5281/zenodo.24989964) *(supersedes `v1.0.0`: [`10.5281/zenodo.24960701`](https://doi.org/10.5281/zenodo.24960701); all `.lean` and `verify/*.py` files are byte-identical to `v1.0.0`)*
 
 ---
 
@@ -170,4 +170,4 @@ Released under the [MIT License](LICENSE).
 
 ## Contact
 
-Open to research collaboration, specification reviews, and formal-verification inquiries: kpclee22@gmail.com
+Open to research collaboration, specification reviews, and formal-verification inquiries: kpclee22@gmail.com | ORCID: https://orcid.org/0009-0003-8085-8815
